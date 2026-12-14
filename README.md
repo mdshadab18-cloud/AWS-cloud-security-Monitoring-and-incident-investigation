@@ -138,48 +138,77 @@ The following six detection areas are prioritized for SOC Analyst L1 and Cloud S
 - Created a Splunk detection for disabled public-access protections.
 - Restored all four Block Public Access settings.
 
-## 6. Additional Completed Security Monitoring
+6. Additional Completed Security Monitoring
 
-### AWS Root Login Detection
+AWS Root Login Detection
 
-- Monitored AWS root account console login activity.
-- Created an SPL search to identify root login events.
-- Configured a scheduled Splunk alert.
-- Investigated login details and MFA information.
+Monitored AWS root account console login activity.
 
-### Network Security Investigation
+Created an SPL search to identify root login events.
 
-- Investigated suspicious network traffic using AWS VPC Flow Logs.
-- Analyzed rejected connections and source IP information.
-- Performed external IP reputation checks.
-- Documented the investigation in Jira.
+Configured a scheduled Splunk alert.
 
-## 7. Splunk Security Monitoring
+Investigated login details and MFA information.
+
+Unusual AWS API Activity Monitoring
+
+Monitored AWS API activity recorded in CloudTrail.
+
+Investigated API event names, IAM identities, source IP addresses, and event details.
+
+Used Splunk to search and analyze AWS API activity.
+
+Practiced identifying unusual or potentially unauthorized API behavior.
+
+Network Security Investigation
+
+Investigated suspicious network traffic using AWS VPC Flow Logs.
+
+Analyzed rejected connections and source IP information.
+
+Performed external IP reputation checks.
+
+Documented the investigation in Jira.
+
+7. Splunk Security Monitoring
 
 Splunk Enterprise was used for:
 
-- AWS CloudTrail log searches.
-- VPC Flow Logs investigation.
-- SPL-based detection rules.
-- Scheduled security alerts.
-- Security event analysis.
-- Alert investigation and validation.
-- AWS security monitoring dashboard development.
+AWS CloudTrail log searches.
 
-## 8. Incident Investigation and Documentation
+VPC Flow Logs investigation.
+
+SPL-based detection rules.
+
+Scheduled security alerts.
+
+Security event analysis.
+
+Alert investigation and validation.
+
+AWS security monitoring dashboard development.
+
+8. Incident Investigation and Documentation
 
 Jira was used to document security incidents and investigation findings.
 
 Incident documentation includes:
 
-- Incident summary.
-- Detection details.
-- Affected AWS resource or IAM identity.
-- Source IP addresses and relevant event information.
-- Investigation evidence.
-- Severity and findings.
-- Remediation actions.
-- Incident status.
+Incident summary.
+
+Detection details.
+
+Affected AWS resource or IAM identity.
+
+Source IP addresses and relevant event information.
+
+Investigation evidence.
+
+Severity and findings.
+
+Remediation actions.
+
+Incident status.
 
 ## 9. Skills Demonstrated
 
