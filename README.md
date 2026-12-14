@@ -89,7 +89,7 @@ The following six detection areas are prioritized for SOC Analyst L1 and Cloud S
 
 ### 3. AWS Console Login Failures and Brute-Force Detection
 
-**Status: Planned**
+**Status: Implemented and investigated**
 
 - Monitor failed AWS ConsoleLogin events.
 - Identify repeated failed authentication attempts.
@@ -101,7 +101,7 @@ The following six detection areas are prioritized for SOC Analyst L1 and Cloud S
 
 ### 4. CloudTrail Logging Stopped Detection
 
-**Status: Planned**
+**Status: Implemented and investigated**
 
 - Monitor CloudTrail StopLogging and relevant trail modification events.
 - Identify the IAM identity responsible for the activity.
@@ -124,7 +124,7 @@ The following six detection areas are prioritized for SOC Analyst L1 and Cloud S
 
 ### 6. AWS Security Configuration Monitoring
 
-**Status: Implemented**
+**Status: Implemented and investigated**
 
 **Open Security Group Detection**
 - Created a test security group allowing SSH access from 0.0.0.0/0.
