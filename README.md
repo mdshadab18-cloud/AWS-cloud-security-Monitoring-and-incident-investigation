@@ -167,6 +167,7 @@ Detections 1 to 6 were tested with **real activity in my own AWS test account**,
 ### 🟢 Detection 3: Administrator Policy Attached to a User
 
 **Detection name:** `AWS_Admin_Policy_Attachment`
+
 **Goal:** Catch privilege escalation, where someone gives a user full admin rights.
 
 **Logic (plain words):** alert when CloudTrail records `AttachUserPolicy` with the policy `AdministratorAccess`.
@@ -207,6 +208,7 @@ Detections 1 to 6 were tested with **real activity in my own AWS test account**,
 ### 🟢 Detection 4: Access Key Used from Multiple IP Addresses
 
 **Detection name:** `AWS_Suspicious_Access_Key_Detection`
+
 **Goal:** Catch a stolen or leaked access key being used from somewhere it shouldn't be.
 
 **Logic (plain words):** alert when **one access key makes API calls from 2 or more different public IPs** in the search window.
@@ -251,6 +253,7 @@ Detections 1 to 6 were tested with **real activity in my own AWS test account**,
 ### 🟢 Detection 5: Port Scanning (VPC Flow Logs) with Full Incident Response
 
 **Detection name:** `AWS_Port_Scanning_Detection`
+
 **Goal:** Spot someone probing many ports on my instance, then stop them.
 
 **Logic (plain words):** alert when **one source IP gets many REJECT records across many different destination ports**.
@@ -390,6 +393,7 @@ This detection combines network access configuration monitoring and S3 public ac
 
 **Detection focus:** Monitoring important CloudTrail logging configuration changes.
 **Events watched:** `StopLogging` · `DeleteTrail` · `UpdateTrail`
+
 **Goal:** Catch an attacker (or a mistake) switching off the logs that every other detection depends on.
 
 **Logic (plain words):** alert on any of the three events above, because changes to the logging configuration should be rare and always explained.
