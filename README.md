@@ -1,12 +1,12 @@
 # 🛡️ AWS Cloud Security Monitoring & Incident Investigation
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Cloud-AWS-orange?logo=amazonaws&logoColor=white" />
-  <img src="https://img.shields.io/badge/SIEM-Splunk-black?logo=splunk&logoColor=white" />
-  <img src="https://img.shields.io/badge/SOAR-Incident%20Response-blue" />
-  <img src="https://img.shields.io/badge/Focus-SOC%20Analyst%20L1-success" />
-  <img src="https://img.shields.io/badge/Status-Hands--On%20Project-brightgreen" />
-</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Cloud-AWS-orange?logo=amazonaws&logoColor=white](https://img.shields.io/badge/Cloud-AWS-orange?logo=amazonaws\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/SIEM-Splunk-black?logo=splunk&logoColor=white](https://img.shields.io/badge/SIEM-Splunk-black?logo=splunk\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/SOAR-Incident%20Response-blue](https://img.shields.io/badge/SOAR-Incident%20Response-blue)" />
+&#x20; \<img src="[https://img.shields.io/badge/Focus-SOC%20Analyst%20L1-success](https://img.shields.io/badge/Focus-SOC%20Analyst%20L1-success)" />
+&#x20; \<img src="[https://img.shields.io/badge/Status-Hands--On%20Project-brightgreen](https://img.shields.io/badge/Status-Hands--On%20Project-brightgreen)" />
+\</p>
 
 ## 📌 Project Overview
 
@@ -19,6 +19,10 @@ The project includes six core detection scenarios and additional security invest
 **Project Focus:** SOC Analyst L1 | Cloud Security Monitoring | Incident Investigation
 
 ---
+
+## 🏗️ Architecture
+
+The following architecture represents the main security monitoring and investigation workflow.
 
 ```mermaid
 flowchart TD
@@ -34,7 +38,6 @@ flowchart TD
     G --> H["Scheduled Alerts"]
 
     H --> I["SOC Investigation"]
-
     I --> J["AbuseIPDB"]
     I --> K["VirusTotal"]
     I --> L["Jira Incident Management"]
@@ -42,24 +45,25 @@ flowchart TD
     I --> M["AWS Network ACL"]
     M --> N["Containment and Verification"]
 
-    B --> O["Amazon EventBridge"]
-    O --> P["Amazon SNS"]
+    B --> O["EventBridge"]
+    O --> P["SNS"]
     P --> Q["Email Notification"]
 ```
+
 ### Monitoring Components
 
-| Component | Purpose |
-|---|---|
-| AWS CloudTrail | Records AWS account activity and API events |
-| Amazon VPC Flow Logs | Captures network traffic metadata |
-| Amazon CloudWatch | Collects and stores AWS log data |
-| Splunk Enterprise | SIEM searches, correlation, detection and alerts |
-| EventBridge | Detects selected CloudTrail management events |
-| Amazon SNS | Sends security notifications through email |
-| Jira | Incident tracking and investigation documentation |
-| AbuseIPDB | External IP reputation investigation |
-| VirusTotal | IP and indicator reputation analysis |
-| AWS Network ACL | Network-level containment |
+| Component            | Purpose                                           |
+| -------------------- | ------------------------------------------------- |
+| AWS CloudTrail       | Records AWS account activity and API events       |
+| Amazon VPC Flow Logs | Captures network traffic metadata                 |
+| Amazon CloudWatch    | Collects and stores AWS log data                  |
+| Splunk Enterprise    | SIEM searches, correlation, detection and alerts  |
+| EventBridge          | Detects selected CloudTrail management events     |
+| Amazon SNS           | Sends security notifications through email        |
+| Jira                 | Incident tracking and investigation documentation |
+| AbuseIPDB            | External IP reputation investigation              |
+| VirusTotal           | IP and indicator reputation analysis              |
+| AWS Network ACL      | Network-level containment                         |
 
 ---
 
@@ -190,25 +194,25 @@ Beyond the six core scenarios, the project includes additional practical investi
 
 ### AWS Network Security Monitoring
 
-| Investigation | Findings |
-|---|---|
-| VPC Flow Logs Analysis | 4,519 network records investigated |
-| TCP Port Scanning | 38 rejected records across 38 destination ports |
-| Suspicious Source IP Investigation | External reputation checks performed |
-| Network Traffic Analysis | Accepted and rejected traffic investigated |
-| NACL Containment | Deny rule 90 applied |
-| Post-Containment Monitoring | No further matching traffic observed in the later search window |
+| Investigation                      | Findings                                                        |
+| ---------------------------------- | --------------------------------------------------------------- |
+| VPC Flow Logs Analysis             | 4,519 network records investigated                              |
+| TCP Port Scanning                  | 38 rejected records across 38 destination ports                 |
+| Suspicious Source IP Investigation | External reputation checks performed                            |
+| Network Traffic Analysis           | Accepted and rejected traffic investigated                      |
+| NACL Containment                   | Deny rule 90 applied                                            |
+| Post-Containment Monitoring        | No further matching traffic observed in the later search window |
 
 ### AWS IAM and CloudTrail Investigations
 
-| Investigation | Activity |
-|---|---|
-| IAM User Creation | Investigated `CreateUser` |
-| IAM Permission Assignment | Investigated `AttachUserPolicy` |
-| Unauthorized API Request | Investigated `ListUsers` AccessDenied |
-| Root Login Investigation | Reviewed successful root authentication |
-| Failed Authentication | Investigated failed and subsequent successful login |
-| Security Group Modification | Investigated authorized TCP/9997 forwarding rule |
+| Investigation               | Activity                                            |
+| --------------------------- | --------------------------------------------------- |
+| IAM User Creation           | Investigated `CreateUser`                           |
+| IAM Permission Assignment   | Investigated `AttachUserPolicy`                     |
+| Unauthorized API Request    | Investigated `ListUsers` AccessDenied               |
+| Root Login Investigation    | Reviewed successful root authentication             |
+| Failed Authentication       | Investigated failed and subsequent successful login |
+| Security Group Modification | Investigated authorized TCP/9997 forwarding rule    |
 
 These investigations helped practice distinguishing authorized administrative activity from potentially suspicious behavior.
 
@@ -228,16 +232,16 @@ An additional detection was developed to identify repeated failed AWS Console au
 
 **Test Details:**
 
-| Field | Result |
-|---|---|
-| Test IAM User | `soc-test-user` |
-| Failed Login Attempts | 10 |
-| Successful Logins | 0 |
-| Detection Threshold | 5 attempts / 5 minutes |
-| Authentication Event | `ConsoleLogin` |
-| Result | Detection condition satisfied |
-| Scheduled Alert | Triggered |
-| Jira Ticket | SOC-128 |
+| Field                 | Result                        |
+| --------------------- | ----------------------------- |
+| Test IAM User         | `soc-test-user`               |
+| Failed Login Attempts | 10                            |
+| Successful Logins     | 0                             |
+| Detection Threshold   | 5 attempts / 5 minutes        |
+| Authentication Event  | `ConsoleLogin`                |
+| Result                | Detection condition satisfied |
+| Scheduled Alert       | Triggered                     |
+| Jira Ticket           | SOC-128                       |
 
 The ten failed login events were generated through manually entered incorrect passwords in the AWS Console and recorded in CloudTrail.
 
@@ -251,15 +255,15 @@ A separate Kali Linux Playwright exercise generated eight local simulator record
 
 ## 📊 Splunk Detection Inventory
 
-| Detection | Splunk Alert | Recorded Result |
-|---|---|---|
-| Root Account Login | `AWS_Root_Login_Detection` | Triggered |
-| Administrator Policy Attachment | `AWS_Admin_Policy_Attachment` | Search verified; scheduled trigger pending independent confirmation |
-| Open SSH Security Group | `AWS_Open_SSH_Security_Group` | Triggered |
-| S3 Public Access Modification | `AWS_S3_Public_Access_Detection` | Triggered |
-| Suspicious Access Key Usage | `AWS_Suspicious_Access_Key_Detection` | Triggered |
-| Port Scanning | `AWS_Port_Scanning_Detection` | Triggered |
-| IAM Console Brute Force | `AWS_IAM_Console_Brute_Force_Detection` | Triggered |
+| Detection                       | Splunk Alert                            | Recorded Result                                                     |
+| ------------------------------- | --------------------------------------- | ------------------------------------------------------------------- |
+| Root Account Login              | `AWS_Root_Login_Detection`              | Triggered                                                           |
+| Administrator Policy Attachment | `AWS_Admin_Policy_Attachment`           | Search verified; scheduled trigger pending independent confirmation |
+| Open SSH Security Group         | `AWS_Open_SSH_Security_Group`           | Triggered                                                           |
+| S3 Public Access Modification   | `AWS_S3_Public_Access_Detection`        | Triggered                                                           |
+| Suspicious Access Key Usage     | `AWS_Suspicious_Access_Key_Detection`   | Triggered                                                           |
+| Port Scanning                   | `AWS_Port_Scanning_Detection`           | Triggered                                                           |
+| IAM Console Brute Force         | `AWS_IAM_Console_Brute_Force_Detection` | Triggered                                                           |
 
 **Splunk Index:** `aws_security`
 
@@ -320,12 +324,12 @@ No further matching traffic was observed in the later search window. This was no
 
 Jira was used to document security investigations, record findings, assign severity and maintain incident status.
 
-| Jira Ticket | Incident | Priority | Recorded Status |
-|---|---|---|---|
-| SOC-117 | Network Port Scanning Investigation | High | Done |
-| SOC-118 | Administrator Policy Attachment | High | Final status unverified |
-| SOC-127 | CloudTrail Logging Stopped | High | To Do |
-| SOC-128 | IAM Console Brute Force | High | To Do |
+| Jira Ticket | Incident                            | Priority | Recorded Status         |
+| ----------- | ----------------------------------- | -------- | ----------------------- |
+| SOC-117     | Network Port Scanning Investigation | High     | Done                    |
+| SOC-118     | Administrator Policy Attachment     | High     | Final status unverified |
+| SOC-127     | CloudTrail Logging Stopped          | High     | To Do                   |
+| SOC-128     | IAM Console Brute Force             | High     | To Do                   |
 
 The tickets demonstrate practical incident documentation, including affected resources, evidence, detection results, investigation notes and recommended remediation.
 
@@ -335,15 +339,15 @@ The tickets demonstrate practical incident documentation, including affected res
 
 The following techniques provide behavioral context for selected detections.
 
-| Technique ID | Technique | Related Investigation |
-|---|---|---|
-| T1078.004 | Valid Accounts: Cloud Accounts | AWS account and access-key monitoring |
-| T1098.003 | Account Manipulation: Additional Cloud Roles | IAM privilege changes |
-| T1686.001 | Disable or Modify System Firewall: Cloud Firewall | Security group modification |
-| T1685.002 | Disable or Modify Tools: Disable or Modify Cloud Log | CloudTrail logging stopped |
-| T1110.001 | Brute Force: Password Guessing | IAM Console failed logins |
-| T1046 | Network Service Discovery | Port scanning |
-| T1087.004 | Account Discovery: Cloud Account | IAM user enumeration investigation |
+| Technique ID | Technique                                            | Related Investigation                 |
+| ------------ | ---------------------------------------------------- | ------------------------------------- |
+| T1078.004    | Valid Accounts: Cloud Accounts                       | AWS account and access-key monitoring |
+| T1098.003    | Account Manipulation: Additional Cloud Roles         | IAM privilege changes                 |
+| T1686.001    | Disable or Modify System Firewall: Cloud Firewall    | Security group modification           |
+| T1685.002    | Disable or Modify Tools: Disable or Modify Cloud Log | CloudTrail logging stopped            |
+| T1110.001    | Brute Force: Password Guessing                       | IAM Console failed logins             |
+| T1046        | Network Service Discovery                            | Port scanning                         |
+| T1087.004    | Account Discovery: Cloud Account                     | IAM user enumeration investigation    |
 
 These mappings describe relevant adversary behaviors. They do not imply that an actual attacker compromised the AWS environment.
 
@@ -353,21 +357,21 @@ Official reference: [MITRE ATT&CK](https://attack.mitre.org/)
 
 ## 🧰 Tools and Technologies
 
-| Category | Tools |
-|---|---|
-| Cloud Platform | Amazon Web Services |
-| Identity and Access Management | AWS IAM |
-| Cloud Audit | AWS CloudTrail |
-| Network Monitoring | VPC Flow Logs |
-| Log Management | Amazon CloudWatch |
-| SIEM | Splunk Enterprise |
-| Detection Language | SPL |
-| Security Notifications | Amazon EventBridge, Amazon SNS |
-| Threat Intelligence | AbuseIPDB, VirusTotal |
-| Incident Management | Jira |
-| Testing Environment | Kali Linux |
-| Browser Automation | Python, Playwright |
-| Documentation | GitHub, Markdown |
+| Category                       | Tools                          |
+| ------------------------------ | ------------------------------ |
+| Cloud Platform                 | Amazon Web Services            |
+| Identity and Access Management | AWS IAM                        |
+| Cloud Audit                    | AWS CloudTrail                 |
+| Network Monitoring             | VPC Flow Logs                  |
+| Log Management                 | Amazon CloudWatch              |
+| SIEM                           | Splunk Enterprise              |
+| Detection Language             | SPL                            |
+| Security Notifications         | Amazon EventBridge, Amazon SNS |
+| Threat Intelligence            | AbuseIPDB, VirusTotal          |
+| Incident Management            | Jira                           |
+| Testing Environment            | Kali Linux                     |
+| Browser Automation             | Python, Playwright             |
+| Documentation                  | GitHub, Markdown               |
 
 ---
 
@@ -453,8 +457,8 @@ By working with real AWS CloudTrail events, VPC Flow Logs, scheduled detections,
 
 ---
 
-<p align="center">
-  **AWS Cloud Security Monitoring & Incident Investigation**
-  
-  *Hands-on learning | SIEM Detection | Cloud Security | SOC Operations*
-</p>
+\<p align="center">   \*\*AWS Cloud Security Monitoring & Incident Investigation\*\*
+
+*Hands-on learning | SIEM Detection | Cloud Security | SOC Operations*
+
+\</p>
