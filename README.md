@@ -20,10 +20,6 @@ The project includes six core detection scenarios and additional security invest
 
 ---
 
-## 🏗️ Architecture
-
-The following architecture represents the main security monitoring and investigation workflow.
-
 ```mermaid
 flowchart TD
     A["AWS Environment"] --> B["AWS CloudTrail"]
@@ -38,6 +34,7 @@ flowchart TD
     G --> H["Scheduled Alerts"]
 
     H --> I["SOC Investigation"]
+
     I --> J["AbuseIPDB"]
     I --> K["VirusTotal"]
     I --> L["Jira Incident Management"]
@@ -45,11 +42,10 @@ flowchart TD
     I --> M["AWS Network ACL"]
     M --> N["Containment and Verification"]
 
-    B --> O["EventBridge"]
-    O --> P["SNS"]
+    B --> O["Amazon EventBridge"]
+    O --> P["Amazon SNS"]
     P --> Q["Email Notification"]
 ```
-
 ### Monitoring Components
 
 | Component | Purpose |
