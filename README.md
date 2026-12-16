@@ -1,364 +1,340 @@
 # AWS Cloud Security Monitoring & Incident Investigation
 
+<p align="center">
+  <strong>AWS | Splunk Enterprise | CloudTrail | VPC Flow Logs | CloudWatch | Threat Intelligence</strong>
+</p>
+
 ## 1. Project Overview
 
-This project focuses on building a practical **AWS Cloud Security Monitoring and Incident Investigation environment** using AWS services and Splunk Enterprise.
+A hands-on AWS Cloud Security Monitoring and Incident Investigation project built to simulate real-world cloud security monitoring using Splunk Enterprise.
 
-The objective is to monitor AWS account activity, detect suspicious IAM changes, investigate unusual login behaviour, identify potentially exposed resources, analyze network traffic, and respond to security incidents.
+The project focuses on collecting AWS security logs, creating detection searches, configuring scheduled alerts, investigating suspicious activities, enriching suspicious IP addresses with threat intelligence, and performing security containment.
 
-The project follows a practical **SOC Analyst L1 workflow**:
+**The project includes:**
+- AWS CloudTrail monitoring for IAM, authentication, account activity and security configuration changes.
+- VPC Flow Logs monitoring for network traffic and port scanning activity.
+- Splunk SPL detection searches and scheduled alerts.
+- Threat intelligence investigation using VirusTotal and AbuseIPDB.
+- AWS Network ACL-based IP blocking.
+- Security incident documentation using Jira.
+- CloudTrail tampering notification architecture using EventBridge and SNS.
 
-**Monitor → Detect → Investigate → Enrich → Document → Respond**
-
-It covers both AWS control-plane activity through CloudTrail and network-level activity through VPC Flow Logs.
-
-## 2. Project Architecture
+## 2. Architecture
 
 ```text
-                       AWS ENVIRONMENT
-                              |
-          +-------------------+-------------------+
-          |                   |                   |
-         IAM                  S3                 EC2
-          |                   |                   |
-          +-------------------+-------------------+
-                              |
-                         AWS CloudTrail
-                              |
-                       CloudWatch Logs
-                              |
-                              |
-VPC Network              Splunk Enterprise
-     |                    (EC2 Instance)
-VPC Flow Logs                  |
-     |                         |
-CloudWatch Logs          Splunk Index
-     |                    aws_security
-     +-------------------------+
-                              |
-                    Detection Searches (SPL)
-                              |
-                     Scheduled Alerts
-                              |
-              +---------------+---------------+
-              |               |               |
-          Investigation  Threat Intelligence  Jira
-              |           VirusTotal /        |
-              |           AbuseIPDB           |
-              +---------------+---------------+
-                              |
-                       Security Response
-                              |
-                       AWS Network ACLs
+                         AWS ENVIRONMENT
+                                |
+          +---------------------+---------------------+
+          |                     |                     |
+         IAM                   EC2                    S3
+          |                     |                     |
+          +---------------------+---------------------+
+                                |
+                         AWS CLOUDTRAIL
+                                |
+                         CLOUDWATCH LOGS
+                                |
+                                |
+                        SPLUNK ENTERPRISE
+                        EC2 - AWS Region
+                                |
+                        Index: aws_security
+                                |
+                    SPLUNK SPL DETECTION SEARCHES
+                                |
+                       SCHEDULED ALERTS
+                                |
+               +----------------+----------------+
+               |                |                |
+          INVESTIGATION    THREAT INTEL       JIRA
+               |           VirusTotal          |
+               |           AbuseIPDB           |
+               +----------------+----------------+
+                                |
+                         SECURITY RESPONSE
+                                |
+                         AWS NETWORK ACL
 
 
-       INDEPENDENT CLOUDTRAIL TAMPERING ALERT PATH
+       NETWORK MONITORING PIPELINE
 
-                  CloudTrail Management Events
-                              |
-                         EventBridge
-                              |
-                             SNS
-                              |
-                       Email Notification
+                  AWS VPC NETWORK
+                         |
+                    VPC FLOW LOGS
+                         |
+                   CLOUDWATCH LOGS
+                         |
+                   SPLUNK ENTERPRISE
+                         |
+                NETWORK TRAFFIC ANALYSIS
+                         |
+                PORT SCANNING DETECTION
+                         |
+                 NACL IP CONTAINMENT
+
+
+       CLOUDTRAIL TAMPERING NOTIFICATION PATH
+
+                 CLOUDTRAIL EVENTS
+                         |
+                     EVENTBRIDGE
+                         |
+                        SNS
+                         |
+                  EMAIL NOTIFICATION
 ```
 
-### Log Collection Pipeline
-
-**CloudTrail pipeline**
-
-AWS account activity → CloudTrail → CloudWatch Logs → Splunk → Security detection searches and alerts.
-
-**Network monitoring pipeline**
-
-VPC network traffic → VPC Flow Logs → CloudWatch Logs → Splunk → Network traffic analysis and port scanning detection.
-
-**CloudTrail tampering notification pipeline**
-
-CloudTrail management events → EventBridge → SNS → Email notification.
-
-## 3. AWS Lab Environment
+### AWS Environment
 
 | Component | Configuration |
 |---|---|
 | AWS Region | `us-east-1` |
 | VPC | `project-vpc` |
-| SIEM Platform | Splunk Enterprise on AWS EC2 |
+| SIEM | Splunk Enterprise on EC2 |
 | Splunk Index | `aws_security` |
 | CloudTrail Trail | `SOC-CloudTrail` |
 | CloudTrail Log Group | `SOC-CloudTrail-Logs` |
 | VPC Flow Logs Group | `SOC-VPC-FlowLogs` |
-| SNS Topic | `SOC-CloudTrail-Tampering-Alerts` |
-| Splunk IAM Role | `SOC-Splunk-AWS-Role` |
+| CloudTrail IAM Role | `SOC-Splunk-AWS-Role` |
 | VPC Flow Logs IAM Role | `SOC-VPC-FlowLogs-Role` |
+| SNS Topic | `SOC-CloudTrail-Tampering-Alerts` |
 
-CloudTrail is configured for multi-region activity monitoring with log file validation enabled.
+CloudTrail is configured for multi-region activity monitoring, with log file validation enabled.
 
-## 4. Tools & Technologies — Why We Used Them
+## 3. Tools & Technologies Used
 
-This section explains the purpose of each tool and why it is important in an AWS security monitoring environment.
+This project uses different tools for log collection, security detection, investigation, threat intelligence and incident response.
 
-### AWS Services
-
-| Tool / Service | Why We Used It |
+| Tool | Actual Purpose in This Project |
 |---|---|
-| **AWS IAM** | To manage identities, users, access keys, permissions and policies. It provides the activity needed to investigate suspicious authentication and privilege changes. |
-| **Amazon EC2** | To host the Splunk Enterprise SIEM instance and provide compute resources for the monitoring environment. |
-| **Amazon VPC** | To create the isolated AWS network environment in which network traffic and security configurations can be monitored. |
-| **Amazon S3** | To investigate storage security settings and detect modifications to S3 Block Public Access protections. |
-| **Security Groups** | To control instance-level network access and identify risky inbound configurations, such as SSH access from `0.0.0.0/0`. |
-| **AWS CloudTrail** | To record AWS account activity and API events. It helps investigate who performed an action, what action was performed, when it occurred and which resource was affected. |
-| **Amazon VPC Flow Logs** | To collect network traffic metadata, including source IP, destination IP, ports, protocol and ACCEPT/REJECT traffic status. This is essential for network investigations and port scanning detection. |
-| **Amazon CloudWatch Logs** | To collect and centralize CloudTrail and VPC Flow Logs so they can be forwarded to and analyzed in Splunk. |
-| **AWS Network ACLs (NACLs)** | To control traffic at the subnet level. We used a NACL deny rule to block a suspicious source IP during the port scanning investigation. |
-| **Amazon EventBridge** | To detect selected CloudTrail management events and trigger an independent notification workflow when important logging configuration changes occur. |
-| **Amazon SNS** | To deliver EventBridge security notifications through email, providing an additional notification path for important CloudTrail events. |
-| **AWS CLI** | To interact with AWS programmatically, generate and verify test activity, check AWS identities and validate configurations during investigations. |
+| **AWS IAM** | Created and investigated test IAM users, access keys and policy changes. Used to generate and investigate identity-related security events. |
+| **Amazon EC2** | Hosted the Splunk Enterprise SIEM instance used for AWS security monitoring. |
+| **Amazon VPC** | Provided the network environment for VPC Flow Logs collection and network security investigations. |
+| **AWS CloudTrail** | Captured real AWS management and API events, including IAM policy changes, access key activity, authentication events and security configuration modifications. |
+| **Amazon VPC Flow Logs** | Collected network traffic metadata to investigate source IPs, destination ports and ACCEPT/REJECT traffic, including port scanning activity. |
+| **Amazon CloudWatch Logs** | Received and centralized CloudTrail and VPC Flow Logs before they were ingested into Splunk. |
+| **Amazon S3** | Used to investigate S3 Block Public Access configuration changes and storage security controls. |
+| **EC2 Security Groups** | Used to test and investigate permissive inbound network rules, including SSH access from `0.0.0.0/0`. |
+| **AWS Network ACLs** | Used to block the suspicious source IP identified during the network scanning investigation. |
+| **Amazon EventBridge** | Used in the CloudTrail tampering notification architecture to match important CloudTrail management events. |
+| **Amazon SNS** | Used as the notification service for the CloudTrail tampering email alert path. |
+| **AWS CLI** | Used to generate real AWS API activity, verify IAM identities and inspect AWS resources and configurations. |
+| **Splunk Enterprise** | Main SIEM platform used to ingest AWS logs, write SPL detection searches, investigate activity and configure scheduled alerts. |
+| **Splunk SPL** | Used to identify suspicious activity, calculate event counts, correlate source IPs and access keys, and create detection logic. |
+| **VirusTotal** | Used to investigate the reputation of the suspicious source IP identified during the port scanning investigation. |
+| **AbuseIPDB** | Used to investigate reported abuse history and abuse confidence scores for suspicious source IPs. |
+| **Jira** | Used to create and maintain security incident records, document investigation findings and track response work. |
 
-### Security Monitoring & Investigation Tools
+### Why We Chose Splunk
 
-| Tool | Why We Used It |
+Splunk is the central SIEM in this project. AWS services generate the security events, CloudWatch provides centralized log collection, and Splunk provides the investigation and detection layer.
+
+Using SPL, we created searches for suspicious authentication, IAM changes, access key activity, security configuration changes and network scanning.
+
+Scheduled searches turn these detection queries into alerts, allowing security events to be identified without manually running every search.
+
+### Why We Used Both CloudTrail and VPC Flow Logs
+
+**CloudTrail:** Monitors AWS account and API activity. It helps investigate actions performed by users, roles and other AWS identities.
+
+**VPC Flow Logs:** Monitors network traffic metadata. It helps identify connection attempts, source IPs, destination ports and accepted or rejected traffic.
+
+Using both provides visibility into AWS account activity and network-level activity.
+
+---
+
+# 4. Six Major Security Detections
+
+These six detections form the main portfolio scope of the project.
+
+## 1. AWS Console Brute Force & Root Login Detection
+
+**Detection focus:** Repeated failed console login attempts and AWS root account login activity.
+
+### Implementation
+
+- Created the Splunk detection `AWS_IAM_Console_Brute_Force_Detection`.
+- Used AWS CloudTrail console authentication events as the detection source.
+- Applied a detection threshold of **5 failed attempts within 5 minutes**.
+- Generated and investigated real AWS console failed-login activity.
+- Analyzed 10 real failed-login records.
+- Checked the investigation results for successful authentication.
+- Confirmed that zero successful logins were found in the investigated activity.
+- Configured and tested the scheduled Splunk alert.
+- Created Jira incident **SOC-128** for the brute-force investigation.
+
+### Root Account Login
+
+- Created the Splunk detection `AWS_Root_Login_Detection`.
+- Generated and investigated a root account login event.
+- Verified that the detection alert appeared in Splunk.
+- Investigated the source IP, login result and MFA-related event details.
+- Identified the login as the user's own test activity.
+
+### Key Evidence
+
+| Evidence | Result |
 |---|---|
-| **Splunk Enterprise** | Our main SIEM platform. It collects and analyzes AWS security logs, identifies suspicious activity, supports investigations and generates security alerts. |
-| **Splunk Search Processing Language (SPL)** | To write detection queries, filter CloudTrail and VPC Flow Logs, count events, identify patterns and build scheduled detection alerts. |
-| **VirusTotal** | To investigate suspicious IP addresses using threat intelligence from multiple security engines and sources. |
-| **AbuseIPDB** | To check the reputation of suspicious IP addresses and understand their reported abuse history. |
-| **Jira** | To document security incidents, record investigation findings, maintain evidence and track incident response activities. |
+| Failed login records | 10 real AWS events |
+| Detection threshold | 5 failures within 5 minutes |
+| Successful logins found | 0 |
+| Scheduled alert | Triggered |
+| Jira incident | SOC-128 |
+| Root login detection | Triggered |
 
-### Why These Tools Work Together
+### Screenshots
 
-- **CloudTrail** tells us what happened inside the AWS account.
-- **VPC Flow Logs** tell us what network traffic was observed.
-- **CloudWatch Logs** collects the logs for centralized monitoring.
-- **Splunk** analyzes the logs and identifies suspicious activity.
-- **VirusTotal and AbuseIPDB** help investigate suspicious IP addresses.
-- **Jira** keeps the investigation and incident documentation organized.
-- **NACLs** provide a way to block suspicious network traffic.
-- **EventBridge and SNS** provide an additional notification path for critical CloudTrail events.
+**1. Splunk brute-force detection query**
 
-Together, these tools create a practical cloud security monitoring and incident investigation workflow.
+![Brute-force SPL detection](screenshots/01-console-brute-force-spl.png)
 
----
+**2. Real CloudTrail failed-login events**
 
-## 5. Six Major Security Detections
+![CloudTrail failed-login events](screenshots/01-console-brute-force-cloudtrail.png)
 
-These are the six primary detections selected for this project.
+**3. Splunk scheduled alert result**
 
-### 1. Console Brute Force and Root Login Detection
+![Brute-force scheduled alert](screenshots/01-console-brute-force-alert.png)
 
-**Objective:** Identify suspicious AWS console authentication activity and root account access.
+**4. Root login detection result**
 
-**What the L1 Analyst investigates:**
-- Check the source IP address and approximate location.
-- Identify whether the login was successful or failed.
-- Review MFA authentication details.
-- Investigate repeated failed console login attempts.
-- Identify root account login activity.
-- Check whether the activity was expected or suspicious.
+![Root login detection](screenshots/01-root-login-alert.png)
 
-**Tools Used:** AWS CloudTrail, Splunk Enterprise, SPL.
+**5. Jira investigation**
 
-**Project Implementation:** Analyzed real AWS console failed-login events and investigated root login activity through CloudTrail and Splunk. The brute-force investigation included 10 real failed-login records and checks for successful logins.
-
-### 2. Suspicious IAM Changes
-
-**Objective:** Identify unauthorized or suspicious IAM user and permission changes.
-
-**What the L1 Analyst investigates:**
-- Identify who performed the IAM change.
-- Check which IAM user or resource was affected.
-- Investigate administrator policy attachment.
-- Review attached and detached IAM policies.
-- Identify whether the permission change was approved.
-- Document potentially unauthorized privilege changes.
-
-**Tools Used:** AWS IAM, AWS CloudTrail, Splunk Enterprise, SPL, Jira.
-
-**Project Implementation:** Generated and investigated IAM administrator policy attachment and removal events involving `AdministratorAccess`. Analyzed the related CloudTrail events and verified that the temporary administrator policy was removed.
-
-### 3. Suspicious Access Key Usage and Unauthorized API Calls
-
-**Objective:** Detect suspicious AWS access key usage and investigate potentially unauthorized API activity.
-
-**What the L1 Analyst investigates:**
-- Identify the IAM user associated with the access key.
-- Check the source IP addresses using the same access key.
-- Review the API activities performed.
-- Investigate unexpected or denied API calls.
-- Determine whether the access pattern is expected.
-- Escalate suspected credential misuse for appropriate containment.
-
-**Tools Used:** AWS IAM, AWS CloudTrail, Splunk Enterprise, SPL, AWS CLI, Jira.
-
-**Project Implementation:** Created a temporary IAM test user and access key, generated real AWS API activity from two different public IP addresses, and detected the same access key being used from multiple IPs. A scheduled Splunk alert identified the matching activity. The temporary access key was deactivated and deleted after testing.
-
-### 4. Open Security Group and Public S3 Bucket Detection
-
-**Objective:** Identify potentially exposed AWS network and storage configurations.
-
-**What the L1 Analyst investigates:**
-- Identify security group rules allowing SSH access from `0.0.0.0/0`.
-- Check the affected security group and exposed service.
-- Investigate changes to S3 Block Public Access settings.
-- Identify who modified the security configuration.
-- Check whether the bucket or its contents are actually publicly accessible.
-- Document the findings and restore secure configurations where required.
-
-**Tools Used:** Amazon EC2 Security Groups, Amazon S3, AWS CloudTrail, Splunk Enterprise, SPL.
-
-**Project Implementation:** Detected an overly permissive SSH security group rule and changes to S3 Block Public Access settings. Investigated the related CloudTrail events and restored the relevant security configurations.
-
-### 5. CloudTrail Logging Tampering Detection
-
-**Objective:** Detect suspicious activity that could interrupt AWS audit logging and reduce security visibility.
-
-**What the L1 Analyst investigates:**
-- Identify attempts to stop CloudTrail logging.
-- Detect `StopLogging`, `DeleteTrail` and `UpdateTrail` events.
-- Check who performed the action.
-- Identify the affected CloudTrail trail.
-- Treat suspicious logging changes as high-priority security events.
-- Escalate the incident for immediate investigation.
-
-**Tools Used:** AWS CloudTrail, Amazon EventBridge, Amazon SNS, Amazon CloudWatch Logs, Splunk Enterprise.
-
-**Project Implementation:** Built the CloudTrail monitoring and notification workflow using EventBridge and SNS. The notification path provides an additional email alert mechanism for selected CloudTrail management events.
-
-### 6. Port Scanning Detection Using VPC Flow Logs
-
-**Objective:** Identify suspicious network scanning activity targeting AWS resources.
-
-**What the L1 Analyst investigates:**
-- Identify suspicious source IP addresses.
-- Review targeted destination IP addresses and ports.
-- Analyze accepted and rejected network connections.
-- Identify repeated connection attempts across multiple ports.
-- Investigate suspicious IP reputation.
-- Determine whether traffic reached the target or was rejected.
-- Escalate and apply appropriate network containment.
-
-**Tools Used:** Amazon VPC, VPC Flow Logs, Amazon CloudWatch Logs, Splunk Enterprise, SPL, VirusTotal, AbuseIPDB, AWS Network ACLs, Jira.
-
-**Project Implementation:** Collected VPC Flow Logs through CloudWatch and analyzed them in Splunk. Identified suspicious scanning activity, investigated source IP reputation through VirusTotal and AbuseIPDB, and used an AWS Network ACL deny rule to block the suspicious IP.
+![Brute-force Jira incident](screenshots/01-brute-force-jira.png)
 
 ---
 
-## 6. Additional Security Detections & Investigations
+## 2. Suspicious IAM Changes & Administrator Policy Attachment Detection
 
-The following completed investigations provide additional coverage beyond the six major detections.
+**Detection focus:** Unauthorized or unexpected IAM permission changes, especially administrator-level policy attachment.
 
-1. **AWS IAM User Creation Detection** — Investigated IAM user creation events and identified the account responsible for creating the user.
+### Implementation
 
-2. **Unauthorized IAM Permission Change Detection** — Investigated IAM policy attachment and removal events involving AWS permissions.
+- Generated an IAM administrator policy attachment event using the test IAM user `soc-test-user`.
+- Attached the AWS managed policy `AdministratorAccess`.
+- Captured the corresponding CloudTrail `AttachUserPolicy` event.
+- Detected the administrator policy attachment using Splunk.
+- Created the detection `AWS_Admin_Policy_Attachment`.
+- Investigated the identity responsible for the change.
+- Confirmed that the action was performed by Root with MFA authentication.
+- Analyzed the corresponding `DetachUserPolicy` event after removing the administrator policy.
+- Confirmed that the temporary administrator policy was attached for approximately **14 seconds**.
+- Verified that the remaining policy was `AmazonS3ReadOnlyAccess`.
+- Created Jira incident **SOC-118** and documented the investigation.
 
-3. **IAM AccessDenied Detection** — Investigated denied IAM API requests, including an unauthorized `ListUsers` request.
+### Key Evidence
 
-4. **AWS TCP Port Scanning Investigation** — Analyzed repeated rejected network connection attempts across destination ports.
+| Evidence | Result |
+|---|---|
+| Test IAM user | `soc-test-user` |
+| Administrator policy | `AdministratorAccess` |
+| Attachment event | `AttachUserPolicy` |
+| Removal event | `DetachUserPolicy` |
+| Actor | Root |
+| MFA | Authenticated |
+| Temporary elevated access | Approximately 14 seconds |
+| Jira incident | SOC-118 |
 
-5. **Suspicious Source IP Threat Intelligence Investigation** — Investigated suspicious IP addresses using AbuseIPDB and VirusTotal.
+### Screenshots
 
-6. **AWS Network Traffic ACCEPT/REJECT Analysis** — Analyzed VPC Flow Logs to understand accepted and rejected network traffic.
+**1. IAM policy attachment in AWS**
 
-7. **AWS NACL IP Blocking and Containment** — Created a NACL deny rule for a suspicious source IP and verified the configuration through CloudTrail.
+![Administrator policy attachment](screenshots/02-iam-admin-policy-attachment.png)
 
-8. **Splunk Forwarder Security Group Configuration Investigation** — Investigated the security group configuration used for Splunk log forwarding.
+**2. CloudTrail AttachUserPolicy and DetachUserPolicy**
 
-9. **AWS IAM Console Brute-Force Investigation** — Investigated repeated AWS console authentication failures, analyzed login activity and checked for successful logins.
+![IAM policy CloudTrail events](screenshots/02-iam-cloudtrail-events.png)
+
+**3. Splunk detection query and results**
+
+![IAM administrator policy detection](screenshots/02-iam-admin-spl.png)
+
+**4. Jira incident documentation**
+
+![IAM policy Jira incident](screenshots/02-iam-jira.png)
 
 ---
 
-## 7. Practical Investigation Highlights
+## 3. Suspicious Access Key Usage & Unauthorized API Calls Detection
 
-### Network Port Scanning Investigation
+**Detection focus:** Detecting the same AWS access key being used from multiple public IP addresses and investigating unexpected API activity.
 
-- Analyzed 4,519 VPC Flow Log events.
-- Reviewed accepted and rejected traffic.
-- Identified suspicious source IP `79.124.40.142`.
-- Identified 38 rejected flow records across 38 unique destination ports.
-- Checked the source IP using AbuseIPDB and VirusTotal.
-- AbuseIPDB reported an abuse confidence score of 100/100.
-- VirusTotal reported 12 malicious and 3 suspicious detections.
-- Applied an AWS Network ACL deny rule for `79.124.40.142/32`.
-- Verified the NACL configuration through CloudTrail.
-- Reviewed subsequent network traffic after containment.
+### Implementation
 
-### Suspicious Access Key Investigation
-
-- Created a temporary IAM test user and access key.
-- Generated real AWS API activity from two different public IP addresses.
-- Analyzed the corresponding CloudTrail records in Splunk.
-- Detected the same access key being used from multiple IP addresses.
-- Created and tested a scheduled Splunk detection alert.
+- Created the temporary IAM test user `soc-test-user`.
+- Assigned `AmazonS3ReadOnlyAccess` to the test user.
+- Created a temporary access key.
+- Configured an AWS CLI profile for the test identity.
+- Verified the AWS identity using `aws sts get-caller-identity`.
+- Generated real AWS API activity using the same access key from two different public IP addresses.
+- Used a Wi-Fi connection and a mobile hotspot to generate activity from separate public IPs.
+- Verified the generated events in AWS CloudTrail.
+- Created the Splunk detection `AWS_Suspicious_Access_Key_Detection`.
+- Used SPL to identify the access key associated with multiple unique IP addresses.
+- Detected `unique_ips=2`.
+- Configured and tested the scheduled Splunk alert.
+- Investigated the reported IAM user, source IPs and API activities.
 - Deactivated and deleted the temporary access key after testing.
 
-### IAM Privilege Change Investigation
+### Key Evidence
 
-- Generated administrator policy attachment and removal events.
-- Detected `AdministratorAccess` attachment.
-- Investigated the IAM user and the associated CloudTrail events.
-- Confirmed removal of the temporary administrator policy.
+| Evidence | Result |
+|---|---|
+| IAM test user | `soc-test-user` |
+| Access key permissions | `AmazonS3ReadOnlyAccess` |
+| Activity source | Two different public IPs |
+| Detection result | `unique_ips=2` |
+| Detection name | `AWS_Suspicious_Access_Key_Detection` |
+| Scheduled alert | Triggered |
+| Test access key | Deactivated and deleted |
 
-### AWS Console Brute-Force Investigation
+### Screenshots
 
-- Analyzed real AWS console failed-login records.
-- Used Splunk to identify repeated failed attempts.
-- Investigated source IP addresses and authentication results.
-- Checked for successful logins within the investigated activity.
+**1. IAM test user and access key**
 
----
+![IAM test user and access key](screenshots/03-iam-test-user-access-key.png)
 
-## 8. SOC Analyst L1 Investigation Workflow
+**2. AWS CLI identity verification**
 
-The project demonstrates the following practical investigation process:
+![AWS STS identity verification](screenshots/03-aws-cli-identity.png)
 
-| Step | Activity | Purpose |
-|---|---|---|
-| 1. Detection | Monitor Splunk alerts and scheduled searches. | Identify suspicious AWS activity. |
-| 2. Initial Triage | Review alert severity, time, source IP and affected resource. | Understand the alert and its potential impact. |
-| 3. Investigation | Analyze CloudTrail events, VPC Flow Logs, IAM activity and API calls. | Find out what happened and who performed the action. |
-| 4. Threat Intelligence | Check suspicious IPs with VirusTotal and AbuseIPDB. | Understand the reputation of external IP addresses. |
-| 5. Documentation | Record evidence and investigation findings in Jira. | Maintain an incident record. |
-| 6. Response | Apply appropriate containment or configuration remediation. | Reduce the risk from suspicious activity. |
-| 7. Verification | Review AWS logs and configurations after the response. | Check the results of the investigation and response. |
+**3. CloudTrail API events from both IPs**
 
----
+![Access key CloudTrail events](screenshots/03-access-key-cloudtrail.png)
 
-## 9. Skills Demonstrated
+**4. Splunk multiple-IP detection result**
 
-### AWS Cloud Security
-- AWS IAM user, policy and access key investigation.
-- CloudTrail management event analysis.
-- S3 Block Public Access security monitoring.
-- Security group configuration investigation.
-- VPC Flow Logs monitoring.
-- AWS Network ACL configuration and containment.
-- CloudTrail logging protection and event notifications.
+![Multiple IP access key detection](screenshots/03-access-key-spl.png)
 
-### SIEM & Security Monitoring
-- Splunk Enterprise administration and log analysis.
-- Splunk SPL searches.
-- Scheduled security alert creation.
-- AWS CloudTrail and VPC Flow Logs investigation.
-- Authentication and access activity monitoring.
-- Network traffic analysis.
+**5. Scheduled Splunk alert result**
 
-### Incident Investigation & Response
-- Initial alert triage.
-- Source IP investigation.
-- Threat intelligence enrichment.
-- Privilege change investigation.
-- Suspicious access key investigation.
-- Network containment.
-- Incident documentation using Jira.
+![Access key scheduled alert](screenshots/03-access-key-alert.png)
+
+**6. Access key deactivation and deletion**
+
+![Access key cleanup](screenshots/03-access-key-cleanup.png)
 
 ---
 
-## 10. Project Outcome
+## 4. Open Security Group & Public S3 Access Detection
 
-This project demonstrates an end-to-end practical AWS security monitoring and investigation environment.
+**Detection focus:** Identifying permissive network security rules and modifications to S3 public access protection.
 
-It combines AWS account monitoring, network traffic analysis, SIEM-based detection, threat intelligence investigation, incident documentation and basic security response.
+### Part A: Open SSH Security Group
 
-The project provides practical experience in identifying and investigating common cloud security alerts and demonstrates the responsibilities of a **SOC Analyst L1**, while building a foundation for future **Cloud Security and Cloud SOC roles**.
+- Created the test security group `SOC-Test-SG` inside `project-vpc`.
+- Configured an inbound SSH rule allowing TCP port `22` from `0.0.0.0/0`.
+- Kept the test security group unattached to an EC2 instance.
+- Created the Splunk detection `AWS_Open_SSH_Security_Group`.
+- Detected the open SSH configuration through AWS CloudTrail activity.
+- Verified that the Splunk alert triggered with High severity.
+- Deleted the test security group.
+- Verified the `DeleteSecurityGroup` event through CloudTrail.
 
-**Key takeaway:** The project is not limited to creating alerts. It demonstrates how to investigate the underlying AWS activity, understand the security impact, collect evidence, document incidents and perform appropriate response actions.
+### Part B: S3 Block Public Access Configuration
+
+- Used the test bucket `soc-public-bucket-test`.
+- Generated a `PutBucketPublicAccessBlock` CloudTrail event.
+- Modified the four S
