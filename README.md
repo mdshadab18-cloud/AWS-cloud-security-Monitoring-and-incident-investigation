@@ -118,6 +118,7 @@ Detections 1 to 6 were tested with **real activity in my own AWS test account**,
 ### 🟢 Detection 1 & 2: Console Brute Force and Root Login
 
 **Detection names:** `AWS_IAM_Console_Brute_Force_Detection` · `AWS_Root_Login_Detection`
+
 **Goal:** Catch password guessing against the AWS console, and any use of the root account.
 
 **Logic (plain words)**
