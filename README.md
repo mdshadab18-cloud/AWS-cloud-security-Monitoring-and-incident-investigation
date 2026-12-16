@@ -186,9 +186,7 @@ The tools are grouped by their role in the project rather than presented as one 
 
 ---
 
-## 4. Six Major Security Detections
-
-These are the six primary detections selected for the main project.
+## 4. major Security Detection & Incident Investigations
 
 ### 01 — AWS Console Brute Force & Root Login Detection
 
