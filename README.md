@@ -186,7 +186,9 @@ The tools are grouped by their role in the project rather than presented as one 
 
 ---
 
-## 4. major Security Detection & Incident Investigations
+## 4. Six Major Security Detections
+
+These are the six primary detections selected for the main project.
 
 ### 01 — AWS Console Brute Force & Root Login Detection
 
@@ -218,15 +220,25 @@ The tools are grouped by their role in the project rather than presented as one 
 | Root login detection | Triggered |
 | Jira incident | SOC-128 |
 
-**Evidence**
+**Evidence — Brute-force detection search**
 
-| Evidence | Screenshot |
-|---|---|
-| Brute-force SPL search | `screenshots/01-console-brute-force-spl.png` |
-| Real CloudTrail events | `screenshots/01-console-brute-force-cloudtrail.png` |
-| Scheduled alert | `screenshots/01-console-brute-force-alert.png` |
-| Root login alert | `screenshots/01-root-login-alert.png` |
-| Jira incident | `screenshots/01-brute-force-jira.png` |
+![Brute-force SPL search](screenshots/01-console-brute-force-spl.png)
+
+**Evidence — Real CloudTrail failed-login events**
+
+![CloudTrail failed-login events](screenshots/01-console-brute-force-cloudtrail.png)
+
+**Evidence — Scheduled Splunk alert**
+
+![Brute-force scheduled alert](screenshots/01-console-brute-force-alert.png)
+
+**Evidence — Root login detection**
+
+![Root login alert](screenshots/01-root-login-alert.png)
+
+**Evidence — Jira investigation**
+
+![Brute-force Jira incident](screenshots/01-brute-force-jira.png)
 
 ---
 
@@ -260,14 +272,21 @@ The tools are grouped by their role in the project rather than presented as one 
 | Temporary elevated access | Approximately 14 seconds |
 | Jira incident | SOC-118 |
 
-**Evidence**
+**Evidence — IAM administrator policy attachment**
 
-| Evidence | Screenshot |
-|---|---|
-| IAM administrator policy attachment | `screenshots/02-iam-admin-policy-attachment.png` |
-| CloudTrail policy events | `screenshots/02-iam-cloudtrail-events.png` |
-| Splunk detection | `screenshots/02-iam-admin-spl.png` |
-| Jira incident | `screenshots/02-iam-jira.png` |
+![IAM administrator policy attachment](screenshots/02-iam-admin-policy-attachment.png)
+
+**Evidence — CloudTrail policy attachment and removal events**
+
+![IAM CloudTrail policy events](screenshots/02-iam-cloudtrail-events.png)
+
+**Evidence — Splunk detection search and results**
+
+![IAM administrator policy detection](screenshots/02-iam-admin-spl.png)
+
+**Evidence — Jira incident**
+
+![IAM Jira incident](screenshots/02-iam-jira.png)
 
 ---
 
@@ -302,16 +321,29 @@ The tools are grouped by their role in the project rather than presented as one 
 | Scheduled alert | Triggered |
 | Test access key | Deactivated and deleted |
 
-**Evidence**
+**Evidence — IAM test user and access key**
 
-| Evidence | Screenshot |
-|---|---|
-| IAM test user and access key | `screenshots/03-iam-test-user-access-key.png` |
-| AWS CLI identity verification | `screenshots/03-aws-cli-identity.png` |
-| CloudTrail API activity | `screenshots/03-access-key-cloudtrail.png` |
-| Splunk detection results | `screenshots/03-access-key-spl.png` |
-| Scheduled alert | `screenshots/03-access-key-alert.png` |
-| Access key cleanup | `screenshots/03-access-key-cleanup.png` |
+![IAM test user and access key](screenshots/03-iam-test-user-access-key.png)
+
+**Evidence — AWS CLI identity verification**
+
+![AWS CLI identity verification](screenshots/03-aws-cli-identity.png)
+
+**Evidence — CloudTrail API activity from both IPs**
+
+![Access key CloudTrail events](screenshots/03-access-key-cloudtrail.png)
+
+**Evidence — Splunk multiple-IP detection**
+
+![Access key Splunk detection](screenshots/03-access-key-spl.png)
+
+**Evidence — Scheduled Splunk alert**
+
+![Access key scheduled alert](screenshots/03-access-key-alert.png)
+
+**Evidence — Access key deactivation and deletion**
+
+![Access key cleanup](screenshots/03-access-key-cleanup.png)
 
 ---
 
@@ -333,6 +365,18 @@ This detection combines network access configuration monitoring and S3 public ac
 - Deleted the test security group.
 - Verified the `DeleteSecurityGroup` event through CloudTrail.
 
+**Evidence — Open SSH security group configuration**
+
+![Open SSH security group](screenshots/04-open-ssh-security-group.png)
+
+**Evidence — Splunk SSH detection**
+
+![Open SSH Splunk detection](screenshots/04-open-ssh-spl.png)
+
+**Evidence — CloudTrail security group deletion**
+
+![Security group deletion event](screenshots/04-security-group-deletion.png)
+
 **Part B: S3 Block Public Access Modification**
 
 - Used the test bucket `soc-public-bucket-test`.
@@ -348,17 +392,21 @@ This detection combines network access configuration monitoring and S3 public ac
 
 **Important:** The test demonstrated a modification to public access protection settings. It did not establish that the bucket or its objects became publicly accessible.
 
-**Evidence**
+**Evidence — S3 public access settings**
 
-| Evidence | Screenshot |
-|---|---|
-| Open SSH security group | `screenshots/04-open-ssh-security-group.png` |
-| Splunk SSH detection | `screenshots/04-open-ssh-spl.png` |
-| Security group deletion | `screenshots/04-security-group-deletion.png` |
-| S3 public access settings | `screenshots/04-s3-public-access-settings.png` |
-| CloudTrail S3 event | `screenshots/04-s3-cloudtrail-event.png` |
-| Splunk S3 alert | `screenshots/04-s3-splunk-alert.png` |
-| Restored S3 settings | `screenshots/04-s3-restored-settings.png` |
+![S3 public access settings](screenshots/04-s3-public-access-settings.png)
+
+**Evidence — CloudTrail S3 configuration event**
+
+![S3 CloudTrail event](screenshots/04-s3-cloudtrail-event.png)
+
+**Evidence — Splunk S3 detection alert**
+
+![S3 Splunk alert](screenshots/04-s3-splunk-alert.png)
+
+**Evidence — Restored S3 protection settings**
+
+![Restored S3 settings](screenshots/04-s3-restored-settings.png)
 
 ---
 
@@ -388,15 +436,25 @@ If the same CloudTrail logging pipeline used by Splunk is interrupted, the SIEM 
 
 The additional EventBridge and SNS architecture provides a separate notification mechanism for selected CloudTrail management events.
 
-**Evidence**
+**Evidence — CloudTrail trail configuration**
 
-| Evidence | Screenshot |
-|---|---|
-| CloudTrail trail configuration | `screenshots/05-cloudtrail-trail-configuration.png` |
-| CloudWatch integration | `screenshots/05-cloudtrail-cloudwatch-integration.png` |
-| Splunk tampering search | `screenshots/05-cloudtrail-tampering-spl.png` |
-| SNS topic | `screenshots/05-cloudtrail-sns-topic.png` |
-| EventBridge notification path | `screenshots/05-cloudtrail-eventbridge.png` |
+![CloudTrail trail configuration](screenshots/05-cloudtrail-trail-configuration.png)
+
+**Evidence — CloudTrail CloudWatch integration**
+
+![CloudTrail CloudWatch integration](screenshots/05-cloudtrail-cloudwatch-integration.png)
+
+**Evidence — Splunk logging tampering search**
+
+![CloudTrail tampering search](screenshots/05-cloudtrail-tampering-spl.png)
+
+**Evidence — SNS topic configuration**
+
+![CloudTrail SNS topic](screenshots/05-cloudtrail-sns-topic.png)
+
+**Evidence — EventBridge notification path**
+
+![CloudTrail EventBridge configuration](screenshots/05-cloudtrail-eventbridge.png)
 
 ---
 
@@ -433,7 +491,29 @@ The additional EventBridge and SNS architecture provides a separate notification
 | Observed alert executions | 6 |
 | Jira incident | SOC-117 |
 
-**Threat intelligence results**
+**Evidence — VPC Flow Logs configuration**
+
+![VPC Flow Logs configuration](screenshots/06-vpc-flow-logs-configuration.png)
+
+**Evidence — CloudWatch network logs**
+
+![CloudWatch VPC Flow Logs](screenshots/06-cloudwatch-vpc-flow-logs.png)
+
+**Evidence — Splunk Flow Logs analysis**
+
+![Splunk Flow Logs analysis](screenshots/06-splunk-flow-log-analysis.png)
+
+**Evidence — Port scanning SPL detection**
+
+![Port scanning SPL](screenshots/06-port-scanning-spl.png)
+
+**Evidence — Port scanning detection results**
+
+![Port scanning detection results](screenshots/06-port-scanning-results.png)
+
+#### Threat Intelligence Investigation
+
+The suspicious source IP `79.124.40.142` was investigated using two threat intelligence services.
 
 | Service | Result |
 |---|---|
@@ -442,7 +522,15 @@ The additional EventBridge and SNS architecture provides a separate notification
 | VirusTotal | 12 malicious detections |
 | VirusTotal | 3 suspicious detections |
 
-**Containment performed**
+**Evidence — AbuseIPDB investigation**
+
+![AbuseIPDB investigation](screenshots/06-abuseipdb-investigation.png)
+
+**Evidence — VirusTotal investigation**
+
+![VirusTotal investigation](screenshots/06-virustotal-investigation.png)
+
+#### Network Containment
 
 - Added inbound NACL rule number `90`.
 - Set the rule action to `Deny`.
@@ -452,20 +540,17 @@ The additional EventBridge and SNS architecture provides a separate notification
 - Reviewed subsequent network traffic in Splunk.
 - Found zero further matching traffic during the subsequent search window.
 
-**Evidence**
+**Evidence — AWS Network ACL deny rule**
 
-| Evidence | Screenshot |
-|---|---|
-| VPC Flow Logs configuration | `screenshots/06-vpc-flow-logs-configuration.png` |
-| CloudWatch network logs | `screenshots/06-cloudwatch-vpc-flow-logs.png` |
-| Splunk Flow Logs analysis | `screenshots/06-splunk-flow-log-analysis.png` |
-| Port scanning SPL | `screenshots/06-port-scanning-spl.png` |
-| Detection results | `screenshots/06-port-scanning-results.png` |
-| AbuseIPDB investigation | `screenshots/06-abuseipdb-investigation.png` |
-| VirusTotal investigation | `screenshots/06-virustotal-investigation.png` |
-| NACL containment | `screenshots/06-nacl-containment.png` |
-| CloudTrail NACL verification | `screenshots/06-nacl-cloudtrail-verification.png` |
-| Jira SOC-117 | `screenshots/06-jira-soc-117.png` |
+![NACL containment](screenshots/06-nacl-containment.png)
+
+**Evidence — CloudTrail NACL change verification**
+
+![CloudTrail NACL verification](screenshots/06-nacl-cloudtrail-verification.png)
+
+**Evidence — Jira incident SOC-117**
+
+![Jira SOC-117 incident](screenshots/06-jira-soc-117.png)
 
 ---
 
@@ -485,15 +570,27 @@ The following completed work provides additional coverage beyond the six primary
 | 8 | Splunk Forwarder Security Group | Investigated the security group configuration used for Splunk log forwarding. |
 | 9 | IAM Console Brute Force | Analyzed real AWS console failed-login activity and checked successful login results. |
 
-### Additional Evidence
+### Additional Investigation Evidence
 
-| Investigation | Screenshot |
-|---|---|
-| IAM user creation | `screenshots/additional-iam-user-creation.png` |
-| IAM AccessDenied | `screenshots/additional-iam-access-denied.png` |
-| IAM permission changes | `screenshots/additional-iam-permission-change.png` |
-| ACCEPT/REJECT analysis | `screenshots/additional-network-accept-reject.png` |
-| Splunk forwarder security group | `screenshots/additional-splunk-forwarder-security-group.png` |
+**IAM user creation**
+
+![IAM user creation evidence](screenshots/additional-iam-user-creation.png)
+
+**IAM AccessDenied investigation**
+
+![IAM AccessDenied evidence](screenshots/additional-iam-access-denied.png)
+
+**IAM permission change investigation**
+
+![IAM permission change evidence](screenshots/additional-iam-permission-change.png)
+
+**Network ACCEPT/REJECT analysis**
+
+![Network ACCEPT REJECT analysis](screenshots/additional-network-accept-reject.png)
+
+**Splunk Forwarder Security Group investigation**
+
+![Splunk forwarder security group](screenshots/additional-splunk-forwarder-security-group.png)
 
 ---
 
@@ -522,12 +619,6 @@ Jira was used to document security investigations and maintain incident records.
 | `SOC-128` | AWS IAM console brute-force investigation |
 
 Incident records contain investigation findings, relevant security events, affected resources and supporting evidence.
-
-### Jira Evidence
-
-- `screenshots/06-jira-soc-117.png`
-- `screenshots/02-iam-jira.png`
-- `screenshots/01-brute-force-jira.png`
 
 ---
 
