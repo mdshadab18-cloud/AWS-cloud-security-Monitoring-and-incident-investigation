@@ -156,7 +156,7 @@ index=aws_security eventName=ConsoleLogin userIdentity.type=Root
 #### 📸 Evidence
 > **Screenshot 1.1:** Brute force SPL search and results
 >
-> ![Screenshot 1.1](screenshots/1-1.png)
+> [View Screenshot 1.1 - Brute Force SPL Search](screenshots/1-1-brute-force-splunk-results.png)
 >
 > **Screenshot 1.2:** Raw CloudTrail failed-login events
 >
