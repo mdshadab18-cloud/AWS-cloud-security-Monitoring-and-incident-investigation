@@ -105,13 +105,13 @@ Detections 1 to 6 were tested with **real activity in my own AWS test account**,
 | # | Detection | Data source | MITRE ATT&CK | Severity | Jira |
 |---|---|---|---|---|---|
 | 1 | Console brute force | CloudTrail | T1110 Brute Force | Medium | SOC-128 |
-| 2 | Root account login | CloudTrail | T1078.004 Valid Accounts: Cloud | High | SOC-128 |
-| 3 | Administrator policy attached | CloudTrail | T1098.003 Additional Cloud Roles | High | SOC-118 |
-| 4 | Access key used from multiple IPs | CloudTrail | T1078.004 Valid Accounts: Cloud | High | n/a |
+| 2 | Root account login | CloudTrail | T1078.004 Valid Accounts: Cloud | High | SOC-118 |
+| 3 | Administrator policy attached | CloudTrail | T1098.003 Additional Cloud Roles | High | SOC-119 |
+| 4 | Access key used from multiple IPs | CloudTrail | T1078.004 Valid Accounts: Cloud | High | SOC-123 |
 | 5 | Port scanning | VPC Flow Logs | T1046 Network Service Discovery | Medium | SOC-117 |
-| 6a | Security group open to the internet (SSH) | CloudTrail | T1562.007 Disable or Modify Cloud Firewall | High | n/a |
-| 6b | S3 Block Public Access disabled | CloudTrail | T1530 Data from Cloud Storage (exposure risk) | High | n/a |
-| 7 | CloudTrail logging tampering (`StopLogging`, `DeleteTrail`, `UpdateTrail`) | CloudTrail | T1562.008 Disable or Modify Cloud Logs | Critical | n/a |
+| 6a | Security group open to the internet (SSH) | CloudTrail | T1562.007 Disable or Modify Cloud Firewall | High | SOC-120 |
+| 6b | S3 Block Public Access disabled | CloudTrail | T1530 Data from Cloud Storage (exposure risk) | High | SOC-121 |
+| 7 | CloudTrail logging tampering (`StopLogging`, `DeleteTrail`, `UpdateTrail`) | CloudTrail | T1562.008 Disable or Modify Cloud Logs | Critical | SOC-127 |
 
 ---
 
