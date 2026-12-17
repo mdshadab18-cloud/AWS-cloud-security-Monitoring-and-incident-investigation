@@ -127,7 +127,11 @@ Detections 1 to 6 were tested with **real activity in my own AWS test account**,
 
 **Splunk search**
 ```spl
-<!-- 📝 PASTE YOUR EXACT SPL FOR THE BRUTE FORCE DETECTION HERE -->
+index=aws_security eventName=ConsoleLogin errorMessage="Failed authentication"
+| bin _time span=5m
+| stats count as failed_attempts by _time sourceIPAddress userIdentity.userName
+| where failed_attempts >= 5
+| sort - failed_attempts
 ```
 ```spl
 <!-- 📝 PASTE YOUR EXACT SPL FOR THE ROOT LOGIN DETECTION HERE -->
