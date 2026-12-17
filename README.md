@@ -134,7 +134,10 @@ index=aws_security eventName=ConsoleLogin errorMessage="Failed authentication"
 | sort - failed_attempts
 ```
 ```spl
-<!-- 📝 PASTE YOUR EXACT SPL FOR THE ROOT LOGIN DETECTION HERE -->
+index=aws_security eventName=ConsoleLogin userIdentity.type=Root
+| search responseElements.ConsoleLogin="Success"
+| stats count by userIdentity.arn sourceIPAddress awsRegion
+| sort - count
 ```
 
 **What I tested and found**
