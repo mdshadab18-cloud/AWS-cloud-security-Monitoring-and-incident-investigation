@@ -104,7 +104,7 @@ Detections 1 to 6 were tested with **real activity in my own AWS test account**,
 
 | # | Detection | Data source | MITRE ATT&CK | Severity | Jira |
 |---|---|---|---|---|---|
-| 1 | Console brute force | CloudTrail | T1110 Brute Force | Medium | SOC-128|
+| 1 | Console brute force | CloudTrail | T1110 Brute Force | Medium |SOC-128|
 | 2 | Root account login | CloudTrail | T1078.004 Valid Accounts: Cloud | High | SOC-118|
 | 3 | Administrator policy attached | CloudTrail | T1098.003 Additional Cloud Roles | High | SOC-119|
 | 4 | Access key used from multiple IPs | CloudTrail | T1078.004 Valid Accounts: Cloud | High | SOC-123|
