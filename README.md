@@ -161,6 +161,7 @@ index=aws_security eventName=ConsoleLogin userIdentity.type=Root
 > **Screenshot 1.2:** Raw CloudTrail failed-login events
 >
 > [View Screenshot 1.2 - Raw CloudTrail Failed Login Events](https://raw.githubusercontent.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/main/screenshots/Raw%20CloudTrail%20failed-login%20events.png)
+> 
 > **Screenshot 1.3:** Scheduled alert triggered
 >
 > ![Screenshot 1.3](screenshots/1-3.png)
