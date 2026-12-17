@@ -105,19 +105,20 @@ Detections 1 to 6 were tested with **real activity in my own AWS test account**,
 | # | Detection | Data source | MITRE ATT&CK | Severity | Jira |
 |---|---|---|---|---|---|
 | 1 | Console brute force | CloudTrail | T1110 Brute Force | Medium | SOC-128 |
-| 2 | Root account login | CloudTrail | T1078.004 Valid Accounts: Cloud | High | SOC-128 |
-| 3 | Administrator policy attached | CloudTrail | T1098.003 Additional Cloud Roles | High | SOC-118 |
-| 4 | Access key used from multiple IPs | CloudTrail | T1078.004 Valid Accounts: Cloud | High | n/a |
-| 5 | Port scanning | VPC Flow Logs | T1046 Network Service Discovery | Medium | SOC-117 |
-| 6a | Security group open to the internet (SSH) | CloudTrail | T1562.007 Disable or Modify Cloud Firewall | High | n/a |
-| 6b | S3 Block Public Access disabled | CloudTrail | T1530 Data from Cloud Storage (exposure risk) | High | n/a |
-| 7 | CloudTrail logging tampering (`StopLogging`, `DeleteTrail`, `UpdateTrail`) | CloudTrail | T1562.008 Disable or Modify Cloud Logs | Critical | n/a |
+| 2 | Root account login | CloudTrail | T1078.004 Valid Accounts: Cloud | High | SOC-118 |
+| 3 | Administrator policy attached | CloudTrail | T1098.003 Additional Cloud Roles | High | SOC-119 |
+| 4 | Access key used from multiple IPs | CloudTrail | T1078.004 Valid Accounts: Cloud | High | SOC-123 |
+| 5 | Port scanning | VPC Flow Logs | T1046 Network Service Discovery | Medium | SOC-116 |
+| 6a | Security group open to the internet (SSH) | CloudTrail | T1562.007 Disable or Modify Cloud Firewall | High | SOC-120 |
+| 6b | S3 Block Public Access disabled | CloudTrail | T1530 Data from Cloud Storage (exposure risk) | High | SOC-121 |
+| 7 | CloudTrail logging tampering (`StopLogging`, `DeleteTrail`, `UpdateTrail`) | CloudTrail | T1562.008 Disable or Modify Cloud Logs | Critical | SOC-127 |
 
 ---
 
 ### 🟢 Detection 1 & 2: Console Brute Force and Root Login
 
 **Detection names:** `AWS_IAM_Console_Brute_Force_Detection` · `AWS_Root_Login_Detection`
+
 **Goal:** Catch password guessing against the AWS console, and any use of the root account.
 
 **Logic (plain words)**
@@ -171,6 +172,7 @@ Detections 1 to 6 were tested with **real activity in my own AWS test account**,
 ### 🟢 Detection 3: Administrator Policy Attached to a User
 
 **Detection name:** `AWS_Admin_Policy_Attachment`
+
 **Goal:** Catch privilege escalation, where someone gives a user full admin rights.
 
 **Logic (plain words):** alert when CloudTrail records `AttachUserPolicy` with the policy `AdministratorAccess`.
@@ -215,6 +217,7 @@ Detections 1 to 6 were tested with **real activity in my own AWS test account**,
 ### 🟢 Detection 4: Access Key Used from Multiple IP Addresses
 
 **Detection name:** `AWS_Suspicious_Access_Key_Detection`
+
 **Goal:** Catch a stolen or leaked access key being used from somewhere it shouldn't be.
 
 **Logic (plain words):** alert when **one access key makes API calls from 2 or more different public IPs** in the search window.
@@ -265,6 +268,7 @@ Detections 1 to 6 were tested with **real activity in my own AWS test account**,
 ### 🟢 Detection 5: Port Scanning (VPC Flow Logs) with Full Incident Response
 
 **Detection name:** `AWS_Port_Scanning_Detection`
+
 **Goal:** Spot someone probing many ports on my instance, then stop them.
 
 **Logic (plain words):** alert when **one source IP gets many REJECT records across many different destination ports**.
@@ -421,6 +425,7 @@ This detection combines network access configuration monitoring and S3 public ac
 
 **Detection focus:** Monitoring important CloudTrail logging configuration changes.
 **Events watched:** `StopLogging` · `DeleteTrail` · `UpdateTrail`
+
 **Goal:** Catch an attacker (or a mistake) switching off the logs that every other detection depends on.
 
 **Logic (plain words):** alert on any of the three events above, because changes to the logging configuration should be rare and always explained.
