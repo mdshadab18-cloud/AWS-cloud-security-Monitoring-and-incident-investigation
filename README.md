@@ -255,7 +255,7 @@ index=aws_security "accessKeyId"
 
 > **Screenshot 4.1:** IAM test user and access key
 >
-> ![Screenshot 4.1](screenshots/4-1.png)
+> [IAM test user and access key)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/IAM%20test%20user%20and%20access%20key.png)
 >
 > **Screenshot 4.2:** `sts get-caller-identity` in the AWS CLI
 >
@@ -263,7 +263,7 @@ index=aws_security "accessKeyId"
 >
 > **Screenshot 4.3:** CloudTrail events from both IPs
 >
-> ![Screenshot 4.3](screenshots/4-3.png)
+> [CloudTrail events from both IPs)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/CloudTrail%20events%20from%20both%20IPs.png)[CloudTrail event second IP)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/CloudTrail%20events%20from%20both%20IPss.png)
 >
 > **Screenshot 4.4:** Splunk result showing `unique_ips=2`
 >
