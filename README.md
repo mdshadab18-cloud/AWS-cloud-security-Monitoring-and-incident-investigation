@@ -231,7 +231,15 @@ index=aws_security eventName="AttachUserPolicy"
 
 **Splunk search**
 ```spl
-<!-- 📝 PASTE YOUR EXACT SPL HERE -->
+index=aws_security "accessKeyId"
+| spath
+| search userIdentity.type="IAMUser"
+| eval username=mvindex('userIdentity.userName',0)
+| eval access_key=mvindex('userIdentity.accessKeyId',0)
+| eval src_ip=mvindex(sourceIPAddress,0)
+| where isnotnull(access_key) AND isnotnull(src_ip)
+| stats dc(src_ip) as unique_ips values(src_ip) as source_ips values(eventName) as activities by username access_key
+| where unique_ips > 1
 ```
 
 **How I tested it**
