@@ -127,7 +127,7 @@ Detections 1 to 6 were tested with **real activity in my own AWS test account**,
 
 **Splunk search**
 ```spl
-index=aws_security eventName=ConsoleLogin errorMessage="Failed authentication"
+index=aws_security eventName=ConsoleLogin errorMessage="Failed authentication" earliest=-24h latest=now
 | bin _time span=5m
 | stats count as failed_attempts by _time sourceIPAddress userIdentity.userName
 | where failed_attempts >= 5
