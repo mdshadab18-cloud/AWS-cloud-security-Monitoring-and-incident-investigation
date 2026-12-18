@@ -213,7 +213,7 @@ index=aws_security eventName="AttachUserPolicy"
 >
 > **Screenshot 3.3:** Splunk detection result
 >
-> ![Screenshot 3.3](screenshots/3-3.png)
+> [Screenshot/Splunk detection result)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Splunk%20detection%20result.png)
 >
 > **Screenshot 3.4:** Jira ticket `SOC-119`
 >
