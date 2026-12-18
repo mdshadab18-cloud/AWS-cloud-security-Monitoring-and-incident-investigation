@@ -322,7 +322,7 @@ Threshold used: `<!-- ✏️ FILL IN: e.g. 20+ unique destination ports -->`
 2. Confirmed the change in CloudTrail (`CreateNetworkAclEntry`).
 3. Confirmed the NACL covers four subnets.
 4. Re-searched Splunk afterwards: **zero further traffic** from that IP in the search window.
-5. Documented everything in Jira `SOC-117`.
+5. Documented everything in Jira `SOC-116`.
 
 > **Honest note:** blocking one IP is a short-term fix. Scanners rotate IPs, and NACLs are stateless with a limited rule count. The lasting fix is not exposing unneeded ports at all.
 
