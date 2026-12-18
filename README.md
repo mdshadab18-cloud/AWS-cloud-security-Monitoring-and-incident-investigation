@@ -185,16 +185,8 @@ index=aws_security eventName=ConsoleLogin userIdentity.type=Root
 
 **Splunk search**
 ```spl
-index=aws_security "AttachUserPolicy"
-| spath
-| search eventName="AttachUserPolicy" requestParameters.policyArn="arn:aws:iam::aws:policy/AdministratorAccess"
-| eval actor=mvindex('userIdentity.type',0)
-| eval target_user=mvindex('requestParameters.userName',0)
-| eval policy=mvindex('requestParameters.policyArn',0)
-| eval src_ip=mvindex(sourceIPAddress,0)
-| eval eventID=mvindex(eventID,0)
-| dedup eventID
-| table _time actor target_user policy src_ip eventID
+index=aws_security eventName="AttachUserPolicy"
+| table _time userIdentity.arn requestParameters.userName requestParameters.policyArn sourceIPAddress
 ```
 
 **What I tested and found**
