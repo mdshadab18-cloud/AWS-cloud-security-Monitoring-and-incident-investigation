@@ -263,20 +263,19 @@ index=aws_security "accessKeyId"
 >
 > **Screenshot 4.3:** CloudTrail events from both IPs
 >
-> [CloudTrail events from both IPs)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/CloudTrail%20events%20from%20both%20IPs.png)[CloudTrail event second IP)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/CloudTrail%20events%20from%20both%20IPss.png)
+> [CloudTrail events from both IPs)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/CloudTrail%20events%20from%20both%20IPs.png)     [CloudTrail event second IP)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/CloudTrail%20events%20from%20both%20IPss.png)
 >
 > **Screenshot 4.4:** Splunk result showing `unique_ips=2`
 >
-> ![Screenshot 4.4](screenshots/4-4.png)
+> [Splunk result showing `unique_ips=2`)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Splunk%20result%20showing%20unique_ips%3D2.png)
 >
 > **Screenshot 4.5:** Scheduled alert triggered
 >
-> ![Screenshot 4.5](screenshots/4-5.png)
+> [Scheduled alert triggered)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Scheduled%20alert%20triggeredd.png)
 >
 > **Screenshot 4.6:** Access key cleanup (deactivated and deleted)
 >
-> ![Screenshot 4.6](screenshots/4-6.png)
-
+> [Access key cleanup deactivated)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/%20Access%20key%20cleanup%20and%20deactivated.png)     [Access key cleanup and deleted)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/%20Access%20key%20cleanup%20and%20deactivated.png)
 ---
 
 ### 🟢 Detection 5: Port Scanning (VPC Flow Logs) with Full Incident Response
