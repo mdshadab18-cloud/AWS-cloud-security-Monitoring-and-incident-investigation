@@ -259,7 +259,7 @@ index=aws_security "accessKeyId"
 >
 > **Screenshot 4.2:** `sts get-caller-identity` in the AWS CLI
 >
-> (sts get-caller-identity` in the AWS CLI)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/sts%20get-caller-identity%20in%20the%20AWS%20CLI.png)
+> [sts get-caller-identity`in the AWS CLI)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/sts%20get-caller-identity%20in%20the%20AWS%20CLI.png)
 >
 > **Screenshot 4.3:** CloudTrail events from both IPs
 >
