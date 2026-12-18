@@ -156,23 +156,23 @@ index=aws_security eventName=ConsoleLogin userIdentity.type=Root
 #### 📸 Evidence
 > **Screenshot 1.1:** Brute force SPL search and results
 >
->[View screenshot/Brute force SPL search and results.png)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Brute%20force%20SPL%20search%20and%20results.png)
+>[Brute force SPL search and results.png)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Brute%20force%20SPL%20search%20and%20results.png)
 >
 > **Screenshot 1.2:** Raw CloudTrail failed-login events
 >
-> [View Screenshot/Raw CloudTrail Failed Login Events](https://raw.githubusercontent.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/main/screenshots/Raw%20CloudTrail%20failed-login%20events.png)
+> [Raw CloudTrail Failed Login Events](https://raw.githubusercontent.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/main/screenshots/Raw%20CloudTrail%20failed-login%20events.png)
 > 
 > **Screenshot 1.3:** Scheduled alert triggered
 >
-> [[View Screenshot/Scheduled alert triggered.png)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Scheduled%20alert%20triggered.png)
+> [Scheduled alert triggered.png)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Scheduled%20alert%20triggered.png)
 >
 > **Screenshot 1.4:** Root login alert in Splunk
 >
-> [View Screenshot/Root login alert in Splunk.png)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Root%20login%20alert%20in%20Splunk.png)
+> [Root login alert in Splunk.png)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Root%20login%20alert%20in%20Splunk.png)
 >
 > **Screenshot 1.5:** Jira ticket `SOC-128`
 >
-> [View Screenshot/Jira ticket SOC-128.png)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Jira%20ticket%20SOC-128.png)
+> [Jira ticket SOC-128.png)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Jira%20ticket%20SOC-128.png)
 ---
 
 ### 🟢 Detection 3: Administrator Policy Attached to a User
