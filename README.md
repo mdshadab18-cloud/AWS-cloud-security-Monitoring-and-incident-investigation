@@ -215,7 +215,7 @@ index=aws_security eventName="AttachUserPolicy"
 >
 > ![Screenshot 3.3](screenshots/3-3.png)
 >
-> **Screenshot 3.4:** Jira ticket `SOC-118`
+> **Screenshot 3.4:** Jira ticket `SOC-119`
 >
 > ![Screenshot 3.4](screenshots/3-4.png)
 
