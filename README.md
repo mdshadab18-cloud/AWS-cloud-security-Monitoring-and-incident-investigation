@@ -205,19 +205,19 @@ index=aws_security eventName="AttachUserPolicy"
 #### 📸 Evidence
 > **Screenshot 3.1:** IAM user with `AdministratorAccess` attached
 >
-> ![Screenshot 3.1](screenshots/3-1.png)
+> [IAM user with `AdministratorAccess` attached](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/IAM%20user%20with%20AdministratorAccess%20attached.png)
 >
 > **Screenshot 3.2:** CloudTrail `AttachUserPolicy` and `DetachUserPolicy` events
 >
-> ![Screenshot 3.2](screenshots/3-2.png)
+> [CloudTrail `AttachUserPolicy` and `DetachUserPolicy` events)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/CloudTrail%20AttachUserPolicy%20and%20DetachUserPolicy%20events.png)
 >
 > **Screenshot 3.3:** Splunk detection result
 >
-> [Screenshot/Splunk detection result)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Splunk%20detection%20result.png)
+> [Splunk detection result)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Splunk%20detection%20result.png)
 >
 > **Screenshot 3.4:** Jira ticket `SOC-119`
 >
-> ![Screenshot 3.4](screenshots/3-4.png)
+> [Jira ticket `SOC-119`)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Jira%20ticket%20SOC-119.png)
 
 ---
 
