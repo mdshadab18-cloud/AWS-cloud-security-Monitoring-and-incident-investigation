@@ -164,7 +164,7 @@ index=aws_security eventName=ConsoleLogin userIdentity.type=Root
 > 
 > **Screenshot 1.3:** Scheduled alert triggered
 >
-> [View Screenshot 1.3](screenshots/Scheduled%20alert%20triggered.png)
+> [View Screenshot/Jira ticket SOC-128.png)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Jira%20ticket%20SOC-128.png)
 >
 > **Screenshot 1.4:** Root login alert in Splunk
 >
