@@ -303,7 +303,7 @@ Threshold used: `<!-- ✏️ FILL IN: e.g. 20+ unique destination ports -->`
 | ACCEPT records | 700 |
 | REJECT records | 3,818 |
 | Suspicious source IP | `79.124.40.142` |
-| Target | EC2 private IP `10.0.13.135` |
+| Target | EC2 private IP `00.0.00.000` |
 | Rejected flows from this IP | 38 |
 | Unique destination ports probed | 38 |
 | Alert executions observed | 6 |
