@@ -196,7 +196,7 @@ index=aws_security eventName="AttachUserPolicy"
 | Test user | `soc-test-user` |
 | Events | `AttachUserPolicy` → `DetachUserPolicy` |
 | Who did it | Root, with MFA |
-| How long the admin access lasted | About 14 seconds |
+| How long the admin access lasted | About 10 minutes |
 | Other permissions | `AmazonS3ReadOnlyAccess` stayed attached |
 | Jira ticket | `SOC-118` |
 
