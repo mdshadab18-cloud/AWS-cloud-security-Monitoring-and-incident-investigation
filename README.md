@@ -276,6 +276,10 @@ index=aws_security "accessKeyId"
 > **Screenshot 4.6:** Access key cleanup (deactivated and deleted)
 >
 > [Access key cleanup deactivated)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/%20Access%20key%20cleanup%20and%20deactivated.png)     [Access key cleanup and deleted)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Access%20key%20cleanup%20and%20deleted.png)
+>
+> **Screenshot 4.7:** Jira ticket `SOC-123`
+> 
+> [Jira ticket `SOC-119`)]
 ---
 
 ### 🟢 Detection 5: Port Scanning (VPC Flow Logs) with Full Incident Response
