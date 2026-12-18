@@ -279,7 +279,7 @@ index=aws_security "accessKeyId"
 >
 > **Screenshot 4.7:** Jira ticket `SOC-123`
 > 
-> [Jira ticket `SOC-119`)]
+> [Jira ticket `SOC-119`)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Jira%20ticket%20%60SOC-123%60.png)
 ---
 
 ### 🟢 Detection 5: Port Scanning (VPC Flow Logs) with Full Incident Response
