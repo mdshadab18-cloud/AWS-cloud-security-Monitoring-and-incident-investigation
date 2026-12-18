@@ -244,8 +244,7 @@ index=aws_security eventName="AttachUserPolicy"
 **Result:** alert triggered.
 
 #### 📸 Evidence
-> ⚠️ **Blur your public IP addresses and access key ID before uploading.**
->
+
 > **Screenshot 4.1:** IAM test user and access key
 >
 > ![Screenshot 4.1](screenshots/4-1.png)
