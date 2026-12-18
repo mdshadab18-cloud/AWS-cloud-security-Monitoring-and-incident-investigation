@@ -164,7 +164,7 @@ index=aws_security eventName=ConsoleLogin userIdentity.type=Root
 > 
 > **Screenshot 1.3:** Scheduled alert triggered
 >
-> ![Screenshot 1.3](screenshots/1-3.png)
+> [View Screenshot 1.3](screenshots/Scheduled%20alert%20triggered.png)
 >
 > **Screenshot 1.4:** Root login alert in Splunk
 >
