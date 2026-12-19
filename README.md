@@ -510,6 +510,8 @@ flowchart LR
 >
 > [EventBridge notification path](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/EventBridge%20notification%20path.png)
 >
+> **Screenshot 7.6:** SNS email notification received
+> 
 > [SNS email notification received](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/SNS%20email%20notification%20received.png)
 ---
 
