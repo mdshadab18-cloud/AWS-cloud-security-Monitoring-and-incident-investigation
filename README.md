@@ -288,8 +288,7 @@ index=aws_security "accessKeyId"
 
 **Goal:** Spot someone probing many ports on my instance, then stop them.
 
-**Logic (plain words):** alert when **one source IP gets many REJECT records across many different destination ports**.
-Threshold used: `<!-- ✏️ FILL IN: e.g. 20+ unique destination ports -->`
+**Logic (plain words):** Alert when **one source IP sends REJECT traffic to 10 or more different destination ports on the same EC2 instance within 15 minutes**. Threshold used: `10+ unique destination ports within 15 minutes`.
 
 **Splunk search**
 ```spl
