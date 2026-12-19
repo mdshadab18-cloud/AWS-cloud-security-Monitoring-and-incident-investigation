@@ -487,7 +487,7 @@ flowchart LR
     A["CloudTrail<br/>Management Events"] --> B["Amazon EventBridge"] --> C["Amazon SNS"] --> D["Email Notification"]
 ```
 
-**Test status:** "StopLogging tested, Splunk alert and SNS email received, logging re-enabled" 
+**Test status:** StopLogging and StartLogging events were generated and verified in Splunk. The EventBridge rule detected CloudTrail logging-tampering events and successfully sent an SNS email notification. CloudTrail logging was re-enabled after testing.
 
 #### 📸 Evidence
 > **Screenshot 7.1:** CloudTrail trail configuration
