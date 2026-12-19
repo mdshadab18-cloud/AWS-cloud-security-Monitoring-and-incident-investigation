@@ -438,19 +438,19 @@ index=aws_security "PutBucketPublicAccessBlock"
 >
 > **Screenshot 6.4:** S3 Block Public Access settings (turned off)
 >
-> ![Screenshot 6.4](screenshots/6-4.png)
+> [S3 Block Public Access settings (turned off)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/S3%20Block%20Public%20Access%20settings%20(turned%20off).png)
 >
 > **Screenshot 6.5:** CloudTrail `PutBucketPublicAccessBlock` event
 >
-> ![Screenshot 6.5](screenshots/6-5.png)
+> [CloudTrail `PutBucketPublicAccessBlock` event](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/CloudTrail%20PutBucketPublicAccessBlock%20event.png)
 >
 > **Screenshot 6.6:** Splunk alert
 >
-> ![Screenshot 6.6](screenshots/6-6.png)
+> [Splunk alert](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/S3%20Splunk%20alert.png)
 >
 > **Screenshot 6.7:** Settings restored
 >
-> ![Screenshot 6.7](screenshots/6-7.png)
+> [Settings restored](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Settings%20restored.png)
 
 ---
 
