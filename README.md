@@ -409,15 +409,15 @@ This detection combines network access configuration monitoring and S3 public ac
 >
 > **Screenshot 6.1:** Test security group with SSH open to `0.0.0.0/0`
 >
-> ![Screenshot 6.1](screenshots/6-1.png)
+> [Test security group with SSH open to `0.0.0.0/0`](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Test%20security%20group%20with%20SSH%20open%20to%200.0.0.0%3A0.png)
 >
 > **Screenshot 6.2:** Splunk detection and High alert
 >
-> ![Screenshot 6.2](screenshots/6-2.png)
+> [Splunk detection and High alert](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/%20Splunk%20detection%20and%20High%20alert.png)
 >
 > **Screenshot 6.3:** `DeleteSecurityGroup` event (cleanup)
 >
-> ![Screenshot 6.3](screenshots/6-3.png)
+> [`DeleteSecurityGroup` event (cleanup)](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/DeleteSecurityGroup%20event%20(cleanup).png)
 >
 > **Part B: S3 public access**
 >
