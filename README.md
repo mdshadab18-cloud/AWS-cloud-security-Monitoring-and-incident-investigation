@@ -384,7 +384,16 @@ This detection combines network access configuration monitoring and S3 public ac
 
 **Splunk search**
 ```spl
-<!-- 📝 PASTE YOUR EXACT SPL HERE -->
+index=aws_security "AuthorizeSecurityGroupIngress"
+| spath
+| search eventName="AuthorizeSecurityGroupIngress"
+| spath path=responseElements.securityGroupRuleSet.items{} output=rule
+| mvexpand rule
+| spath input=rule
+| search cidrIpv4="0.0.0.0/0" ipProtocol="tcp" fromPort=22 toPort=22
+| eval eventID=mvindex(eventID,0)
+| dedup eventID
+| table _time userIdentity.type groupId fromPort toPort cidrIpv4 sourceIPAddress eventID
 ```
 
 **How I tested it:** created `SOC-Test-SG` in `project-vpc` with SSH open to the world (not attached to any instance), detected it as a **High** alert, then deleted it and confirmed `DeleteSecurityGroup` in CloudTrail.
@@ -397,7 +406,13 @@ This detection combines network access configuration monitoring and S3 public ac
 
 **Splunk search**
 ```spl
-<!-- 📝 PASTE YOUR EXACT SPL HERE -->
+index=aws_security "PutBucketPublicAccessBlock"
+| spath
+| search requestParameters.PublicAccessBlockConfiguration.BlockPublicAcls=false
+    OR requestParameters.PublicAccessBlockConfiguration.IgnorePublicAcls=false
+    OR requestParameters.PublicAccessBlockConfiguration.BlockPublicPolicy=false
+    OR requestParameters.PublicAccessBlockConfiguration.RestrictPublicBuckets=false
+| table _time userIdentity.arn sourceIPAddress requestParameters.bucketName requestParameters.PublicAccessBlockConfiguration
 ```
 
 **How I tested it:** on test bucket `soc-public-bucket-test`, set all four settings to `false` (`BlockPublicAcls`, `IgnorePublicAcls`, `BlockPublicPolicy`, `RestrictPublicBuckets`), detected the change as a **High** alert, then restored all settings.
