@@ -495,7 +495,7 @@ flowchart LR
 
 ---
 
-## ➕ Additional Detections & Investigations
+### 🔴 Additional Detections & Investigations
  
 The following completed work provides additional coverage beyond the major detections.
  
