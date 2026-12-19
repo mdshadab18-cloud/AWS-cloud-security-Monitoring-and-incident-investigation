@@ -330,44 +330,45 @@ index=aws_security
 
 #### 📸 Evidence
 > **Screenshot 5.1:** VPC Flow Logs configuration
-> [VPC Flow Logs configuration](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/VPC%20Flow%20Logs%20configuration.png)
 > 
+> [VPC Flow Logs configuration](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/VPC%20Flow%20Logs%20configuration.png)
 >
 > **Screenshot 5.2:** Flow logs in CloudWatch
 >
-> ![Screenshot 5.2](screenshots/5-2.png)
+> [Flow logs in CloudWatch ACCEPT](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Flow%20logs%20in%20CloudWatch.ACCEPT.png)    [Flow logs in CloudWatch REJECT](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Flow%20logs%20in%20CloudWatch%20REJECT.png)
 >
 > **Screenshot 5.3:** Splunk ACCEPT / REJECT analysis
 >
-> ![Screenshot 5.3](screenshots/5-3.png)
+> [Splunk ACCEPT / REJECT analysis](
 >
 > **Screenshot 5.4:** Port scan SPL and results
 >
-> ![Screenshot 5.4](screenshots/5-4.png)
+> [Port scan SPL and results](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/%20Port%20scan%20SPL%20and%20results.png)
 >
 > **Screenshot 5.5:** AbuseIPDB result
 >
-> ![Screenshot 5.5](screenshots/5-5.png)
+> [AbuseIPDB result](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/AbuseIPDB%20result.png)
 >
 > **Screenshot 5.6:** VirusTotal result
 >
-> ![Screenshot 5.6](screenshots/5-6.png)
+> [VirusTotal result](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/VirusTotal%20result.png)
 >
 > **Screenshot 5.7:** NACL deny rule
 >
-> ![Screenshot 5.7](screenshots/5-7.png)
+> [NACL deny rule](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/NACL%20deny%20rule.png)
 >
 > **Screenshot 5.8:** CloudTrail `CreateNetworkAclEntry` verification
 >
-> ![Screenshot 5.8](screenshots/5-8.png)
+> [CloudTrail `CreateNetworkAclEntry` verification](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/CloudTrail%20%60CreateNetworkAclEntry%60%20verification.png)
 >
 > **Screenshot 5.9:** Splunk showing no traffic after the block
 >
-> ![Screenshot 5.9](screenshots/5-9.png)
+> [Splunk showing no traffic after the block](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Splunk%20showing%20no%20traffic%20after%20the%20block.png)
+>
 >
 > **Screenshot 5.10:** Jira ticket `SOC-117`
 >
-> ![Screenshot 5.10](screenshots/5-10.png)
+> [Jira ticket `SOC-117](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Jira%20ticket%20SOC-117.png)
 
 ---
 
