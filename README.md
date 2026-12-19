@@ -1,9 +1,9 @@
-#                  AWS Cloud Security Monitoring & Incident Investigation
-
+# AWS Cloud Security Monitoring & Incident Investigation
+ 
 <p align="center">
   <strong>Cloud Security · SIEM · Threat Detection · Incident Response</strong><br/>
   <sub>CloudTrail + VPC Flow Logs → CloudWatch → Splunk → Threat Intel → Jira → Containment</sub>
-</p>
+</p
 
 <p align="center">
   <img src="https://img.shields.io/badge/Cloud-AWS-orange?logo=amazonaws" />
