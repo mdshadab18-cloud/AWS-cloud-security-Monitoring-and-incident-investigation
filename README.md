@@ -22,7 +22,7 @@ I built a SIEM pipeline on AWS, then generated **real attack-style activity agai
 
 | | |
 |---|---|
-| **Detections built in Splunk** | 8 (brute force, root login, admin policy attachment, access key misuse, port scan, open SSH, S3 Block Public Access change, CloudTrail logging tampering) |
+| **Detections built in Splunk** | (brute force, root/IAM user login, admin policy attachment, access key misuse, port scan, open SSH, S3 Block Public Access change, CloudTrail logging tampering) |
 | **Network records analyzed** | 700 ACCEPT · 3,818 REJECT (VPC Flow Logs) |
 | **Real incident contained** | Port scanner `79.124.40.142` blocked with a Network ACL, then verified in the logs |
 | **Threat intel used** | VirusTotal · AbuseIPDB |
@@ -495,6 +495,44 @@ flowchart LR
 
 ---
 
+## ➕ Additional Detections & Investigations
+ 
+The following completed work provides additional coverage beyond the major detections.
+ 
+| # | Investigation | Work Performed |
+|---|---|---|
+| 1 | AWS IAM User Creation | Investigated the `CreateUser` event for `soc-test-user` and identified the Root identity responsible. |
+| 2 | IAM Permission Changes | Investigated policy attachment and removal events, including `AmazonS3ReadOnlyAccess`. |
+| 3 | IAM AccessDenied | Investigated a denied `iam:ListUsers` API request. |
+| 4 | TCP Port Scanning | Analyzed rejected network connection attempts across destination ports. |
+| 5 | Suspicious IP Investigation | Enriched suspicious IP addresses using VirusTotal and AbuseIPDB. |
+| 6 | ACCEPT/REJECT Traffic Analysis | Analyzed VPC Flow Logs to understand accepted and rejected traffic. |
+| 7 | NACL IP Blocking | Blocked a suspicious IP and verified the configuration through CloudTrail. |
+| 8 | Splunk Forwarder Security Group | Investigated the security group configuration used for Splunk log forwarding. |
+| 9 | IAM Console Brute Force | Analyzed real AWS console failed-login activity and checked successful login results. |
+ 
+#### 📸 Evidence
+> **Additional 1:** IAM user creation
+>
+> ![IAM user creation](screenshots/additional-iam-user-creation.png)
+>
+> **Additional 2:** IAM permission changes
+>
+> ![IAM permission changes](screenshots/additional-iam-permission-change.png)
+>
+> **Additional 3:** IAM AccessDenied
+>
+> ![IAM AccessDenied](screenshots/additional-iam-access-denied.png)
+>
+> **Additional 4:** ACCEPT/REJECT traffic analysis
+>
+> ![ACCEPT REJECT traffic analysis](screenshots/additional-network-accept-reject.png)
+>
+> **Additional 5:** Splunk forwarder security group
+>
+> ![Splunk forwarder security group](screenshots/additional-splunk-forwarder-security-group.png)
+> 
+
 ## 🧭 Alert Runbook: How an L1 Analyst Would Handle These
 
 | Alert | First checks | Escalate to L2 if |
@@ -533,22 +571,6 @@ flowchart LR
 
 ---
 
-## 🔁 How to Reproduce
-
-> ✏️ **Fill in the details marked below from your own setup.**
-
-1. **Enable logging:** create a multi-region CloudTrail trail `SOC-CloudTrail` with log file validation, sending to CloudWatch Logs `SOC-CloudTrail-Logs`.
-2. **Enable network logs:** turn on VPC Flow Logs for `project-vpc`, sending to `SOC-VPC-FlowLogs` using the role `SOC-VPC-FlowLogs-Role`.
-3. **Deploy Splunk:** install Splunk Enterprise on an EC2 instance (`<!-- instance type -->`, `<!-- Splunk version -->`).
-4. **Ingest the logs:** create the `aws_security` index and ingest both log groups using `<!-- your ingestion method -->`.
-5. **Add detections:** load the searches from [`/detections`](./detections) and save them as scheduled alerts.
-6. **Generate test activity:** run the test actions described under each detection above.
-7. **Clean up:** delete test users, keys, security groups and any test buckets, and stop the instance.
-
-**Cost note:** `<!-- e.g. approx. monthly cost, mainly the Splunk EC2 instance and CloudWatch ingestion -->`. Stop or terminate the lab when you are not using it.
-
----
-
 ## 📁 Repository Structure
 
 ```
@@ -574,23 +596,6 @@ AWS IAM · CloudTrail analysis · VPC Flow Log analysis · Splunk SPL · schedul
 
 ---
 
-## 🖼️ Extra Proof Gallery (optional)
-
-> Use this space for supporting screenshots that don't belong to one detection, such as the Splunk dashboard overview, the CloudWatch log groups and the Splunk index summary.
->
-> **Extra 1**
->
-> ![Extra 1](screenshots/extra-1.png)
->
-> **Extra 2**
->
-> ![Extra 2](screenshots/extra-2.png)
->
-> **Extra 3**
->
-> ![Extra 3](screenshots/extra-3.png)
-
----
 
 ## ⚠️ Disclaimer
 
