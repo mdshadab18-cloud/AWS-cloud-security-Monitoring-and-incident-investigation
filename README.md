@@ -492,24 +492,25 @@ flowchart LR
 #### 📸 Evidence
 > **Screenshot 7.1:** CloudTrail trail configuration
 >
-> ![Screenshot 7.1](screenshots/7-1.png)
+> [CloudTrail trail configuration](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/CloudTrail%20trail%20configuration.png)
 >
 > **Screenshot 7.2:** CloudWatch integration
 >
-> ![Screenshot 7.2](screenshots/7-2.png)
+> [CloudWatch integration](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/CloudWatch%20integration.png)
 >
 > **Screenshot 7.3:** Splunk tampering search
 >
-> ![Screenshot 7.3](screenshots/7-3.png)
+> [Splunk tampering search](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Splunk%20tampering%20search.png)
 >
 > **Screenshot 7.4:** SNS topic
 >
-> ![Screenshot 7.4](screenshots/7-4.png)
+> [SNS topic](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/SNS%20topic.png)
 >
 > **Screenshot 7.5:** EventBridge notification path
 >
-> ![Screenshot 7.5](screenshots/7-5.png)
-
+> [EventBridge notification path](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/EventBridge%20notification%20path.png)
+>
+> [SNS email notification received](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/SNS%20email%20notification%20received.png)
 ---
 
 ### 🔴 Additional Detections & Investigations
