@@ -1,4 +1,6 @@
-<h1 align="center">AWS Cloud Security Monitoring & Incident Investigation</h1>
+# AWS Cloud Security Monitoring & Incident Investigation
+
+<p align="center">
   <strong>Cloud Security · SIEM · Threat Detection · Incident Response</strong><br/>
   <sub>CloudTrail + VPC Flow Logs → CloudWatch → Splunk → Threat Intel → Jira → Containment</sub>
 </p>
