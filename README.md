@@ -465,7 +465,9 @@ index=aws_security "PutBucketPublicAccessBlock"
 
 **Splunk search**
 ```spl
-<!-- 📝 PASTE YOUR EXACT SPL HERE -->
+index=aws_security (eventName=StopLogging OR eventName=StartLogging OR eventName=DeleteTrail)
+| table _time eventName userIdentity.type userIdentity.arn sourceIPAddress requestParameters.name errorCode
+| sort - _time
 ```
 
 **Implementation**
@@ -485,7 +487,7 @@ flowchart LR
     A["CloudTrail<br/>Management Events"] --> B["Amazon EventBridge"] --> C["Amazon SNS"] --> D["Email Notification"]
 ```
 
-**Test status:** `<!-- ✏️ FILL IN: e.g. "StopLogging tested, Splunk alert and SNS email received, logging re-enabled" or "configured, live test pending" -->`
+**Test status:** "StopLogging tested, Splunk alert and SNS email received, logging re-enabled" 
 
 #### 📸 Evidence
 > **Screenshot 7.1:** CloudTrail trail configuration
