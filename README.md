@@ -398,7 +398,7 @@ index=aws_security "AuthorizeSecurityGroupIngress"
 
 **How I tested it:** created `SOC-Test-SG` in `project-vpc` with SSH open to the world (not attached to any instance), detected it as a **High** alert, then deleted it and confirmed `DeleteSecurityGroup` in CloudTrail.
 
-#### Part B: S3 Block Public Access Disabled
+#### Part Ⓑ: S3 Block Public Access Disabled
 
 **Goal:** Catch someone removing the safety switches that keep a bucket private.
 
