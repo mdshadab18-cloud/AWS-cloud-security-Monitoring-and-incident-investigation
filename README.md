@@ -1,4 +1,3 @@
-# AWS Cloud Security Monitoring & Incident Investigation
 
 <h1 align="center">AWS Cloud Security Monitoring & Incident Investigation</h1>
   <strong>Cloud Security · SIEM · Threat Detection · Incident Response</strong><br/>
