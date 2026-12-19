@@ -339,11 +339,11 @@ index=aws_security
 >
 > **Screenshot 5.3:** Splunk ACCEPT / REJECT analysis
 >
-> [Splunk ACCEPT / REJECT analysis](
+> [Splunk ACCEPT / REJECT analysis](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Splunk%20ACCEPT%20%3A%20REJECT%20analysis.png)
 >
 > **Screenshot 5.4:** Port scan SPL and results
 >
-> [Port scan SPL and results](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/%20Port%20scan%20SPL%20and%20results.png)
+> [Port scan SPL and results](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Port%20scan%20SPL%20and%20results.png)
 >
 > **Screenshot 5.5:** AbuseIPDB result
 >
@@ -364,7 +364,6 @@ index=aws_security
 > **Screenshot 5.9:** Splunk showing no traffic after the block
 >
 > [Splunk showing no traffic after the block](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/Splunk%20showing%20no%20traffic%20after%20the%20block.png)
->
 >
 > **Screenshot 5.10:** Jira ticket `SOC-117`
 >
