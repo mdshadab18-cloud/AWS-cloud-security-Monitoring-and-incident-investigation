@@ -293,7 +293,9 @@ Threshold used: `<!-- ✏️ FILL IN: e.g. 20+ unique destination ports -->`
 
 **Splunk search**
 ```spl
-<!-- 📝 PASTE YOUR EXACT SPL HERE -->
+index=aws_security
+| rex "\s(?<action>ACCEPT|REJECT)\s"
+| stats count by action
 ```
 
 **Investigation**
@@ -328,8 +330,8 @@ Threshold used: `<!-- ✏️ FILL IN: e.g. 20+ unique destination ports -->`
 
 #### 📸 Evidence
 > **Screenshot 5.1:** VPC Flow Logs configuration
->
-> ![Screenshot 5.1](screenshots/5-1.png)
+> [VPC Flow Logs configuration](https://github.com/mdshadab18-cloud/AWS-cloud-security-Monitoring-and-incident-investigation/blob/main/screenshots/VPC%20Flow%20Logs%20configuration.png)
+> 
 >
 > **Screenshot 5.2:** Flow logs in CloudWatch
 >
