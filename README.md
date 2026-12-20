@@ -122,7 +122,7 @@ Detections 1 to 6 were tested with real activity in my own AWS test account. Det
 | 2 | Root account login | CloudTrail | T1078.001 – Default Accounts | High | SOC-118 |
 | 3 | Administrator policy attached | CloudTrail | T1098.003 – Additional Cloud Roles | High | SOC-119 |
 | 4 | Access key used from multiple IPs | CloudTrail | T1078.004 – Cloud Accounts | High | SOC-123 |
-| 5 | Port scanning | VPC Flow Logs | T1046 – Network Service Discovery | Medium | SOC-116 |
+| 5 | Port scanning | VPC Flow Logs | T1046 – Network Service Discovery | Medium | SOC-117 |
 | 6a | Security group open to the internet (SSH) | CloudTrail | T1686.001 – Cloud Firewall | High | SOC-120 |
 | 6b | S3 Block Public Access disabled | CloudTrail | Configuration-change monitoring; no ATT&CK technique assigned | High | SOC-121 |
 | 7 | CloudTrail logging tampering (`StopLogging`, `DeleteTrail`, `UpdateTrail`) | CloudTrail | T1685.002 – Disable or Modify Cloud Log | Critical | SOC-127 |
