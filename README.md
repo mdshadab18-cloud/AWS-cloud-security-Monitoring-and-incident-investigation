@@ -204,8 +204,10 @@ index=aws_security eventName=ConsoleLogin userIdentity.type=Root
 **Logic (plain words):** alert when CloudTrail records `AttachUserPolicy` with the policy `AdministratorAccess`.
 
 **Splunk search**
+
 ```spl
-index=aws_security eventName="AttachUserPolicy"
+
+index=aws_security eventName="AttachUserPolicy" requestParameters.policyArn="*AdministratorAccess"
 | table _time userIdentity.arn requestParameters.userName requestParameters.policyArn sourceIPAddress
 ```
 
