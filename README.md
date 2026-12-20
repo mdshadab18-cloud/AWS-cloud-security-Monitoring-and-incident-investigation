@@ -204,9 +204,7 @@ index=aws_security eventName=ConsoleLogin userIdentity.type=Root
 **Logic (plain words):** alert when CloudTrail records `AttachUserPolicy` with the policy `AdministratorAccess`.
 
 **Splunk search**
-
 ```spl
-
 index=aws_security eventName="AttachUserPolicy" requestParameters.policyArn="*AdministratorAccess"
 | table _time userIdentity.arn requestParameters.userName requestParameters.policyArn sourceIPAddress
 ```
@@ -317,8 +315,12 @@ index=aws_security "accessKeyId"
 **Splunk search**
 ```spl
 index=aws_security
-| rex "\s(?<action>ACCEPT|REJECT)\s"
-| stats count by action
+| rex "(?<srcaddr>\d+\.\d+\.\d+\.\d+)\s+(?<dstaddr>\d+\.\d+\.\d+\.\d+)\s+(?<srcport>\d+)\s+(?<dstport>\d+)\s+(?<protocol>\d+)\s+\d+\s+\d+\s+\d+\s+\d+\s+(?<action>ACCEPT|REJECT)"
+| where action="REJECT"
+| bin _time span=15m
+| stats dc(dstport) as unique_ports count as rejected_flows by _time srcaddr dstaddr
+| where unique_ports >= 10
+| sort - unique_ports
 ```
 
 **Investigation**
